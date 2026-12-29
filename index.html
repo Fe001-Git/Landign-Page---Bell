@@ -20,6 +20,7 @@
 <meta property="og:title" content="Bell · A blogueira do Bom Jardim">
 <meta property="og:description" content="Influenciadora digital, publicitária e modelo fotográfica de Fortaleza. Parcerias com marcas.">
 
+<link rel="preload" href="fonts/f5.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/f1.woff2) format('woff2')}
 @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/f2.woff2) format('woff2')}
@@ -31,23 +32,25 @@
 @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url(fonts/f8.woff2) format('woff2')}
 @font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/f9.woff2) format('woff2')}
 
-/* Layout: galeria branca, editorial e silenciosa. Foto cheia no topo com "Bell" em italico gigante; secoes alternando branco e off-white; um unico acento rosado nas palavras em italico. Um unico botao de parceria, fixo no topo. */
+/* Layout: galeria branca, editorial e silenciosa. Foto cheia no topo com "Modelo & Criadora de conteudo" em italico, branco e rosa; secoes alternando branco e off-white; um unico acento rosado nas palavras em italico. Topo fixo com a logo e o menu. */
 :root{
-  --bg:#FAF8F5;          /* off white */
+  --bg:#FFFFFF;          /* fundo unico do site */
   --paper:#FFFFFF;
-  --surface:#F3EFE9;
+  --surface:#FFFFFF;
   --fg:#1C1A18;
   --muted:#6F6A64;
   --line:#E6E0D8;
   --accent:#B4486D;      /* rosa queimado, so em detalhes */
   --ink-btn:#1C1A18;
-  --on-ink:#FAF8F5;
+  --on-ink:#FFFFFF;
   --display:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
   --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --gutter:20px;
 }
 /* Visual unico, sempre claro, independente do tema do aparelho. */
 :root,:root[data-theme="dark"]{color-scheme:light}
+/* telas de cor ampliada (celulares e notebooks atuais): rosa mais vivo e preciso */
+@media (color-gamut:p3){@supports (color:color(display-p3 1 1 1)){:root{--accent:color(display-p3 .68 .27 .42)}}}
 
 *{box-sizing:border-box}
 html{overflow-x:clip}
@@ -76,30 +79,39 @@ p{margin:0;text-wrap:pretty}
 .btn .ar{font-size:1.05em;line-height:1}
 .btn svg{width:20px;height:20px;flex:none}
 
-/* topo fixo, com o unico botao de parceria */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--paper);margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);border-bottom:1px solid var(--line)}
-.top .in{display:flex;justify-content:space-between;align-items:center;padding-block:12px}
-.prog{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--p,0));pointer-events:none}
+/* topo fixo: logo e menu */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;margin-inline:calc(var(--gutter) * -1);padding:10px var(--gutter);pointer-events:none;color:#fff}
+.top .in{position:relative;display:flex;justify-content:space-between;align-items:center;height:54px;padding:0 12px 0 24px;border-radius:999px;pointer-events:auto;background:linear-gradient(120deg,rgba(255,255,255,.24),rgba(255,255,255,.04) 42%,rgba(255,255,255,.15)),rgba(52,34,26,.3);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.2),inset 0 0 18px rgba(255,255,255,.1),0 10px 30px rgba(20,14,12,.16);transition:background .35s,color .35s}
+@media (min-width:700px){.top .in{max-width:400px;margin-inline:auto}}
+/* sobre fundo claro a capsula fica branca translucida e as letras escuras */
+.top.claro{color:var(--fg)}.top.claro .in{background:rgba(255,255,255,.62);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(28,24,22,.08),0 10px 30px rgba(20,14,12,.1)}
+.prog{position:absolute;left:0;top:0;width:100%;height:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--p,0));pointer-events:none}
 .logo{font-family:var(--display);font-style:italic;font-size:2.4rem;line-height:1;text-decoration:none}
-.top .btn{min-height:46px;padding:0 20px;font-size:.9rem}
+.barras{display:grid;align-content:center;justify-items:end;gap:7px;width:46px;height:46px;margin:0;padding:0;border:0;background:none;cursor:pointer}
+.top .logo{font-size:2.1rem;padding-bottom:3px}
+.barras{color:inherit}.barras i{display:block;width:26px;height:2px;background:currentColor;transition:background .3s}
+.barras:hover i,.barras:focus-visible i{background:var(--accent)}
+section[tabindex="-1"]:focus{outline:0}
 
 /* hero */
-.hero{position:relative;height:calc(100vh - 72px);height:calc(100svh - 72px);min-height:540px;max-height:1000px;overflow:hidden;background:var(--surface);color:#fff;margin-inline:calc(var(--gutter) * -1)}
-.hero>img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;object-position:50% 22%;translate:0 var(--py,0px)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,14,12,.3),transparent 22%,transparent 50%,rgba(20,14,12,.78))}
-.hero .in{position:relative;z-index:1;height:100%;padding-inline:var(--gutter);display:grid;grid-template-rows:auto 1fr auto;padding-block:20px 32px}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;margin-top:-74px;overflow:hidden;background:#2A1A14;color:#fff;margin-inline:calc(var(--gutter) * -1)}
+/* tela em pe: foto em close, rosto a direita do vidro */
+.hero>img{position:absolute;--mx:0px;left:-59.5vw;top:min(0px,calc(30svh - 66.8vw));width:244vw;height:max(271.5vw,112svh);max-width:none;object-fit:cover;object-position:50% 0;translate:var(--mx) var(--py,0px)}
+@media (min-width:700px){.hero>img{left:-11.8vw;top:min(0px,calc(30svh - 36vw));width:131.6vw;height:max(146.5vw,112svh)}}
+.hero .in{position:relative;z-index:1;height:100%;padding-inline:var(--gutter);display:grid;grid-template-rows:auto 1fr auto;padding-block:20px clamp(88px,16svh,170px)}
 .hero .meta{display:flex;justify-content:flex-end;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
 .hero .meta a{text-decoration:none}
-.hero .name{align-self:end;display:grid;gap:16px;justify-items:start;translate:0 var(--py,0px)}
-.hero h1{font-style:italic;font-weight:500;font-size:clamp(7rem,44vw,30rem);line-height:.8;letter-spacing:-.03em}
-.hero .tag{border:1px solid rgba(255,255,255,.75);padding:7px 16px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.hero .name{align-self:end;display:grid;gap:16px;justify-items:start;translate:var(--mx,0px) var(--py,0px)}
+/* frase do hero: arte enviada pronta (MODELO, & Criadora, de conteudo), na largura dos botoes */
+.hero h1{position:relative;line-height:0}
+.hero h1 img{display:block;width:100%;height:auto;filter:drop-shadow(0 1px 6px rgba(20,14,12,.45))}
+.hero h1{margin-bottom:clamp(8px,1.4svh,16px)}
+/* "&" classico da mesma fonte, inclinado como as letras (o italico original e rebuscado) */
+.ec{font-style:normal;display:inline-block;transform:skewX(-11deg)}
 
 /* declaracao: frase grande que acende palavra por palavra ao rolar */
-.stmt{padding-block:clamp(88px,20vh,190px)}
-.stmt p{font-family:var(--display);font-weight:500;font-size:clamp(2rem,7.2vw,4.6rem);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
-.stmt em{color:var(--accent)}
 .sw{transition:opacity .35s ease}
-.rv-on .stmt .sw{opacity:.14}
+.rv-on .stmt .sw{opacity:.2}
 .rv-on .stmt .sw.on{opacity:1}
 
 /* palavras dos titulos sobem de uma mascara */
@@ -108,38 +120,53 @@ p{margin:0;text-wrap:pretty}
 .rv-on h2.sp .w>span{transform:translate3d(0,115%,0);transition:transform .95s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * .07s)}
 .rv-on h2.sp.vis .w>span{transform:none}
 
-/* apresentacao */
-.intro{display:grid;gap:36px;align-items:center}
-.intro .txt{display:grid;gap:20px}
-.intro .txt p{color:var(--muted);max-width:52ch}
-.intro .txt p.big{font-family:var(--display);font-size:1.5rem;line-height:1.3;color:var(--fg)}
-.photo{margin:0}
-.photo{overflow:hidden}
-.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;scale:1.18;translate:0 var(--py,0px)}
-@media (min-width:860px){.intro{grid-template-columns:1.05fr .95fr;gap:80px}.photo{order:2}}
-
-/* faixa de marcas em loop */
-.marq{overflow:hidden;margin-inline:calc(var(--gutter) * -1);border-block:1px solid var(--line);background:var(--paper);padding-block:clamp(18px,3vw,30px)}
-.marq-track{display:flex;width:max-content;animation:marq 38s linear infinite}
-.marq:hover .marq-track{animation-play-state:paused}
-.mg{display:flex;align-items:center;flex:none}
-.mg span{font-family:var(--display);font-weight:500;font-size:clamp(2.6rem,9.5vw,6rem);line-height:1;white-space:nowrap;padding-inline:clamp(16px,2.6vw,38px)}
-.mg span:nth-child(even){font-style:italic;color:transparent;-webkit-text-stroke:1px var(--fg)}
-.mg i{font-style:normal;color:var(--accent);font-size:clamp(1.2rem,3vw,2rem)}
-@keyframes marq{to{transform:translate3d(-50%,0,0)}}
-@media (prefers-reduced-motion:reduce){.marq{overflow-x:auto}.marq-track{animation:none}}
+/* apresentacao: a pagina branca nasce de uma nuvem que sobe sobre o hero (.nuvem). O cartao e a
+   moldura da foto sao projetados, com sombra. A foto flutua a direita e o texto comeca ao lado dela, contornando o circulo.
+   As medidas saem de --u (1% da altura util, limitada pela largura). Letra dos titulos: a mesma do resto do site. */
+.intro{--did:var(--display);--u:clamp(5.9px,1svh,2.2vw);--w:calc(100vw - 24px);--p:calc(var(--w) * .066);--c:min(calc(var(--u) * 26),43vw);--b:calc(var(--u) * 1.1);--t:min(calc(var(--u) * 2.32),4.6vw);
+  position:relative;z-index:2;margin-inline:calc(var(--gutter) * -1);min-height:min(100svh,230vw);padding:74px 0 calc(var(--u) * 2.6);scroll-margin-top:0!important;background:#fff;display:grid;grid-template-columns:var(--w);justify-content:center;align-content:center}
+/* a nuvem: comeca baixa na base do hero e sobe com a rolagem (--s vai de 0 a 1) */
+.nuvem{--h:clamp(300px,62svh,640px);position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:var(--h);overflow:hidden;pointer-events:none}
+.nuvem::before{content:"";position:absolute;inset:0 -20%;background:radial-gradient(64% 78% at 50% 100%,#fff 22%,rgba(255,255,255,.7) 46%,rgba(255,255,255,.26) 72%,transparent);translate:0 calc((1 - var(--s,0)) * 80%)}
+.nuvem::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(64px + var(--s,0) * 120px);background:linear-gradient(to top,#fff 6%,rgba(255,255,255,.8) 26%,rgba(255,255,255,.36) 56%,rgba(255,255,255,.1) 80%,transparent)}
+.nuvem i{position:absolute;left:0;bottom:-1px;width:calc(100% + var(--h) * 2.8);height:100%;background:url(img/sobre/nuvem-1.webp) 0 100%/calc(var(--h) * 2.8) 100% repeat-x;clip-path:inset(4px 0 0);translate:0 calc((1 - var(--s,0)) * 58%);animation:vento 80s linear infinite}
+.nuvem i:first-child{background-image:url(img/sobre/nuvem-2.webp);translate:0 calc((1 - var(--s,0)) * 62%);animation-duration:130s;animation-direction:reverse;opacity:.9}
+@keyframes vento{to{transform:translate3d(calc(var(--h) * -2.8),0,0)}}
+.nuvem.fora i{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.nuvem i{animation:none}}
+.cartao{position:relative;margin-top:calc(var(--c) * .17);padding:calc(var(--u) * 2.4) var(--p) calc(var(--u) * 5);background:#fff;border-radius:0 0 50% 50%/0 0 calc(var(--u) * 11) calc(var(--u) * 11);box-shadow:0 0 0 1px rgba(60,40,30,.05),0 calc(var(--u) * .6) calc(var(--u) * 1.4) rgba(60,40,30,.10),calc(var(--u) * .8) calc(var(--u) * 2.4) calc(var(--u) * 5.5) rgba(60,40,30,.20)}
+.foto{float:right;width:var(--c);height:var(--c);margin:calc(var(--c) * -.17 - var(--u) * 2.4) calc(var(--p) * -.35) calc(var(--u) * .4) 0;shape-outside:circle(50%);shape-margin:calc(var(--u) * 1.5);border-radius:50%;padding:var(--b);background:linear-gradient(135deg,#fff 30%,#E9E3DE);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(60,40,30,.07),calc(var(--u) * .5) calc(var(--u) * .9) calc(var(--u) * 1.4) rgba(60,40,30,.22),calc(var(--u) * 1.4) calc(var(--u) * 2.8) calc(var(--u) * 4.5) rgba(60,40,30,.26)}
+.foto img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 45%;box-shadow:0 0 0 1px rgba(60,40,30,.12)}
+.intro .ola{font-family:var(--did);font-weight:500;font-size:min(calc(var(--u) * 5.1),8.6vw);line-height:1;letter-spacing:-.01em;color:var(--fg);text-transform:none;white-space:nowrap}
+.intro p{font-family:var(--display);font-weight:500;font-size:var(--t);line-height:1.26;color:var(--fg);text-wrap:pretty;margin-top:calc(var(--u) * 2)}
+.intro em{color:var(--accent);font-style:italic;text-transform:none}
+.intro p em{color:var(--accent);font-style:italic;font-weight:600}
+.intro .nome{font-family:var(--did);font-weight:500;font-size:min(calc(var(--u) * 3.15),5.6vw);line-height:1.12;letter-spacing:-.015em;text-wrap:wrap;margin-top:calc(var(--u) * 1.7)}
+.intro .nome em{font-weight:500}
+.intro .mao{clear:both;text-align:center;font-family:var(--did);font-weight:500;font-size:min(calc(var(--u) * 3.9),7vw);line-height:1.1;letter-spacing:-.01em;color:var(--accent);white-space:nowrap;margin-top:calc(var(--u) * 2.8)}
+/* tablet e computador */
+@media (min-width:600px) and (min-aspect-ratio:3/5){
+  .intro{--u:min(1svh,1.36vw,calc((100svh - 78px) / 91));--w:min(calc(var(--u) * 106),88vw);--p:calc(var(--w) * .085);--c:calc(var(--u) * 38);--t:max(14px,calc(var(--u) * 2.5));padding-top:max(78px,calc(var(--u) * 9))}
+  .foto{margin-right:calc(var(--p) * -.2);shape-margin:calc(var(--u) * 3)}
+  .intro .ola{font-size:calc(var(--u) * 8)}.intro .nome{font-size:calc(var(--u) * 4.3);margin-top:calc(var(--u) * 2.6);text-wrap:balance}
+  .intro p{margin-top:calc(var(--u) * 2.5);line-height:1.34}.intro .mao{font-size:calc(var(--u) * 4.4);margin-top:calc(var(--u) * 3.4)}
+  .cartao{padding-top:calc(var(--u) * 5);padding-bottom:calc(var(--u) * 5.4)}.foto{margin-top:calc(var(--c) * -.17 - var(--u) * 5)}
+}
+@media (min-width:600px) and (min-aspect-ratio:3/5) and (max-aspect-ratio:1/1){.intro{--c:calc(var(--u) * 28)}.foto{shape-margin:calc(var(--u) * 1.6)}.intro .ola{font-size:calc(var(--u) * 5.6)}.intro .nome{font-size:calc(var(--u) * 3.4);text-wrap:wrap}}
+/* celular deitado */
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+  .intro{--u:1svh;--w:88vw;--p:44px;--c:150px;--t:13.5px;padding-top:68px}.cartao{padding-block:12px 18px;margin-top:0;border-radius:0 0 60px 60px}.foto{margin-top:-20px}
+  .intro .ola{font-size:27px}.intro .nome{font-size:18px;margin-top:5px}.intro p{margin-top:6px;line-height:1.15}.intro .mao{font-size:19px;margin-top:8px;clear:none}
+}
 
 /* parcerias estrategicas */
 .partners{display:grid;gap:20px}
 @media (min-width:860px){.partners{grid-template-columns:repeat(3,1fr);gap:24px}}
 .p-card{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);background:var(--bg);text-decoration:none;transition:border-color .2s;overflow:hidden}
-.p-card img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.p-card:hover img{transform:scale(1.05)}
 .p-card:hover{border-color:var(--fg)}
-.p-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.p-card .b7{object-position:50% 12%}
-.p-card .cbi{object-position:50% 48%}
-.p-card .cbb{object-position:50% 22%}
+.p-logo{display:grid;place-items:center;height:256px;background:#181616;overflow:hidden}
+.p-logo.sol{background:#F1AE82}
+.p-logo img{height:auto;max-width:80%}
 .p-body{display:grid;gap:10px;padding:24px;align-content:start}
 .p-body p{color:var(--muted);font-size:.95rem}
 .p-link{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:14px;border-top:1px solid var(--line);font-size:.85rem;font-weight:500;letter-spacing:.04em}
@@ -162,25 +189,13 @@ p{margin:0;text-wrap:pretty}
   .metric:nth-child(n+3) b.rg{font-size:clamp(2.2rem,3.6vw,3.4rem)}
 }
 
-/* faixas de fotos em loop (book) */
-.mq{overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gutter) * -1);-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab;-webkit-tap-highlight-color:transparent}
-.mq::-webkit-scrollbar{display:none}
-.mq.on{overflow:hidden}
-.mq+.mq{margin-top:14px}
-.mq:active{cursor:grabbing}
-.track{display:flex;gap:14px;width:max-content;will-change:transform}
-.track .r{flex:none;height:clamp(380px,112vw,500px);margin:0;background:var(--surface);position:relative}
-.track .ph{aspect-ratio:4/5}
-.track .vd{aspect-ratio:9/16}
-.track img,.track video{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
-
 /* divulgacoes: videos em carrossel, o do meio em destaque */
 .reels{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;margin:8px calc(var(--gutter) * -1) 0;padding-inline:var(--gutter)}
 .reels::-webkit-scrollbar{display:none}
 .reels:not(.on) .vc9{position:relative;flex:none}
 .reels.on{display:block;position:relative;height:calc(min(68vw,270px) * 16 / 9);overflow:hidden;overflow:clip;padding:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .reels.on .vc9{position:absolute;left:0;top:0;will-change:transform}
-.vc9{width:min(68vw,270px);aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--surface)}
+.vc9{width:min(68vw,270px);aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#EFE9E7}
 .vc9 video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .som{position:absolute;right:10px;bottom:10px;width:42px;height:42px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(28,26,24,.55);color:#fff;cursor:pointer}
 .som svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -190,14 +205,6 @@ p{margin:0;text-wrap:pretty}
 @media (min-width:1120px){.reels{margin-inline:calc(50% - 50vw)}}
 @media (min-width:1180px){.reels.on{height:calc(290px * 16 / 9)}.vc9{width:290px}}
 
-/* book: duas fileiras em loop, em sentidos opostos */
-#book .track .r{height:clamp(250px,68vw,330px);border-radius:18px;overflow:hidden}
-
-/* no PC, os carrosseis ocupam a largura toda da tela */
-@media (min-width:1120px){
-  .mq{margin-inline:calc(50% - 50vw)}
-}
-
 /* contato */
 .contact{text-align:center;display:grid;gap:22px;justify-items:center}
 .contact .lead{margin-inline:auto}
@@ -205,7 +212,7 @@ p{margin:0;text-wrap:pretty}
 .channels{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .mail{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;align-items:center;font-size:.95rem}
 .mail code{font:inherit;color:var(--fg);word-break:break-all;user-select:all}
-#copyMail{min-height:44px;padding:0 4px;border:0;border-bottom:1px solid var(--muted);background:transparent;color:var(--muted);font:400 .88rem var(--body);cursor:pointer;line-height:1.2;height:auto;min-height:0;padding-bottom:2px}
+#copyMail{min-height:44px;padding:0 4px;border:0;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;background:transparent;color:var(--muted);font:400 .88rem var(--body);cursor:pointer;line-height:1.2}
 #copyMail:hover{color:var(--fg);border-color:var(--fg)}
 .copied{min-height:1.3em;font-size:.82rem;color:var(--muted)}
 
@@ -228,20 +235,33 @@ input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-co
 .preview{font-size:.85rem;color:var(--muted);background:var(--bg);border-left:2px solid var(--accent);padding:10px 14px}
 .preview span{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:4px}
 
+/* menu lateral */
+.menu{width:min(100%,430px);max-width:none;height:100%;max-height:none;margin:0 0 0 auto;border-radius:0;padding:calc(84px + env(safe-area-inset-top,0px)) clamp(28px,8vw,48px) calc(30px + env(safe-area-inset-bottom,0px));overflow:auto}
+.menu[open]{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.menu nav{display:grid;gap:4px}
+.menu nav a{justify-self:start;color:var(--accent);font-family:var(--display);font-weight:500;font-size:clamp(2.1rem,5.6svh,2.9rem);line-height:1.1;padding-block:6px;text-decoration:none;transition:color .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.menu nav a:hover,.menu nav a:focus-visible{color:var(--fg);font-style:italic;transform:translateX(6px)}
+#menuParceria{letter-spacing:.16em}
+.menu .x{top:calc(14px + env(safe-area-inset-top,0px));right:clamp(12px,4vw,26px);font-size:2rem}
+@media (prefers-reduced-motion:no-preference){.menu[open]{animation:entraMenu .45s cubic-bezier(.2,.7,.2,1)}.menu[open]::backdrop{animation:vemFundo .45s ease}}
+@keyframes entraMenu{from{transform:translate3d(100%,0,0)}}@keyframes vemFundo{from{opacity:0}}
+@media (prefers-reduced-motion:no-preference){.menu[open] nav a,.menu[open] #menuParceria{animation:brota .8s cubic-bezier(.16,1,.3,1) both}.menu nav a:nth-child(1){animation-delay:.12s}.menu nav a:nth-child(2){animation-delay:.17s}.menu nav a:nth-child(3){animation-delay:.22s}.menu nav a:nth-child(4){animation-delay:.27s}.menu nav a:nth-child(5){animation-delay:.32s}.menu nav a:nth-child(6){animation-delay:.37s}.menu nav a:nth-child(7){animation-delay:.42s}.menu #menuParceria{animation-delay:.5s}#dlg[open]{animation:brota .5s cubic-bezier(.16,1,.3,1)}#dlg[open]::backdrop{animation:vemFundo .4s ease}}
+@keyframes brota{from{opacity:0;transform:translate3d(0,18px,0)}}
+
 /* movimento ao rolar: so entra em acao quando o JS marca o html com .rv-on */
-.rv-on .rv{opacity:0;transform:translate3d(0,30px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),border-color .2s}
+.rv-on .rv{opacity:0;transform:translate3d(0,44px,0);transition:opacity 1.1s cubic-bezier(.16,1,.3,1) var(--d,0s),transform 1.25s cubic-bezier(.16,1,.3,1) var(--d,0s),border-color .2s}
 .rv-on .rv.vis{opacity:1;transform:none}
-.rv-on .photo.rv{transform:translate3d(0,40px,0) scale(.97)}
-.rv-on .photo.rv.vis{transform:none}
+.rv-on .polaroid.rv{transform:translate3d(0,40px,0) rotate(3deg) scale(.97)}
+.rv-on .polaroid.rv.vis{transform:none}
 @media (prefers-reduced-motion:no-preference){
   .hero>img{animation:zoom 2.4s cubic-bezier(.2,.7,.2,1) both}
-  .hero .meta,.hero h1,.hero .tag{animation:subir 1s cubic-bezier(.2,.7,.2,1) both}
-  .hero h1{animation-delay:.15s}.hero .tag{animation-delay:.35s}.hero .meta{animation-delay:.5s}
+  .hero .meta,.hero h1{animation:subir 1s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1{animation-delay:.15s}.hero .meta{animation-delay:.5s}
 }
 @keyframes zoom{from{transform:scale(1.1)}to{transform:none}}
 @keyframes subir{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
 @media print{.rv{opacity:1!important;transform:none!important}}
-html.lock{overflow:hidden}
+html.lock{overflow:hidden;padding-right:var(--barra,0px)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* vinheta de abertura, 1,5 s: comeca quando a pagina aparece (classe go) */
 .vin{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;pointer-events:none}
@@ -257,8 +277,7 @@ html.lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){@keyframes vinIn{from{opacity:0}to{opacity:1}}.vin.go b::after{animation:none;transform:scaleX(.6)}}
 /* celular em 3D */
 .ph3d{display:flex;justify-content:center;padding:56px 0 8px;perspective:1300px}
-.phone{--ry:-24deg;--rx:7deg;position:relative;width:min(58vw,250px);aspect-ratio:640/1250;border-radius:36px;padding:7px;background:linear-gradient(145deg,#2b2b30,#0c0c0f 60%);transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(2deg);transition:transform .25s ease-out;box-shadow:-26px 34px 50px -18px rgba(40,20,28,.38),0 0 0 1px rgba(255,255,255,.08) inset}
-.phone::before{content:"";position:absolute;inset:3px;border-radius:34px;background:#050507;transform:translateZ(-9px)}
+.phone{--ry:-24deg;--rx:7deg;position:relative;width:min(58vw,250px);aspect-ratio:640/1250;border-radius:36px;padding:7px;background:linear-gradient(145deg,#2b2b30,#0c0c0f 60%);transform:rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(2deg);transition:transform .25s ease-out;box-shadow:-26px 34px 50px -18px rgba(40,20,28,.38),0 0 0 1px rgba(255,255,255,.08) inset}
 .phone::after{content:"";position:absolute;right:-3px;top:22%;width:3px;height:13%;border-radius:2px;background:#1a1a1e;box-shadow:0 56px 0 #1a1a1e}
 .phone .scr{position:relative;width:100%;height:100%;border-radius:29px;overflow:hidden;background:#0c1014}
 .phone .scr img{display:block;width:100%;height:100%;object-fit:cover}
@@ -268,6 +287,155 @@ html.lock{overflow:hidden}
 @keyframes flut{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-16px,0)}}
 @media (prefers-reduced-motion:reduce){.ph3d .fl{animation:none}}
 @media (min-width:900px){.phone{width:290px}}
+
+/* ===== aprimoramentos sobre o layout original ===== */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+section[id]{scroll-margin-top:74px}
+
+
+.btn .ar{transition:transform .25s}.btn:hover .ar{transform:translate(2px,-2px)}.btn:active{transform:scale(.98)}
+.hero .name{justify-items:stretch;grid-template-columns:minmax(0,1fr);gap:20px;width:100%;max-width:600px;container-type:inline-size}
+.hero h1{white-space:nowrap}
+.btn.vazado{color:#fff;border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.btn.vazado:hover{background:#fff;color:var(--fg)}
+.btn.claro{background:var(--bg);color:var(--fg);border-color:var(--bg)}.btn.claro:hover{background:transparent;color:#fff;border-color:#fff}
+/* vidro canelado sobre parte da foto; o desenho das caneluras sai da propria foto (ver script) */
+.vidro{--esfuma:linear-gradient(to right,#000 50%,rgba(0,0,0,.93) 58%,rgba(0,0,0,.76) 67%,rgba(0,0,0,.5) 77%,rgba(0,0,0,.24) 87%,rgba(0,0,0,.07) 95%,transparent);position:absolute;inset:0 47% 0 0;overflow:hidden;-webkit-mask-image:var(--esfuma);mask-image:var(--esfuma);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.vidro.pronto{-webkit-backdrop-filter:none;backdrop-filter:none}
+.vidro.assentado{animation:none!important}
+.vidro canvas{position:absolute;left:0;top:0;display:block;translate:0 var(--py,0px)}
+.vidro::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(52,28,20,.42),rgba(44,24,17,.2) 70%,rgba(36,20,15,.1))}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(24,15,12,.26),transparent 17%,transparent 40%,rgba(26,15,12,.46) 60%,rgba(26,15,12,.66) 76%,rgba(22,13,10,.84))}
+/* tela deitada: foto a direita, vidro a esquerda ate a lateral do rosto */
+@media (min-width:600px) and (min-aspect-ratio:6/5){
+  .hero{max-height:1080px}
+  .hero>img{left:auto;right:-2.5%;top:-5%;width:80.8%;height:115%;object-position:50% 0}
+  .vidro{inset:0 42% 0 0;--esfuma:linear-gradient(to right,#000 66%,rgba(0,0,0,.93) 71%,rgba(0,0,0,.76) 77%,rgba(0,0,0,.5) 84%,rgba(0,0,0,.24) 91%,rgba(0,0,0,.07) 96%,transparent)}
+  .hero::after{background:linear-gradient(to bottom,rgba(24,15,12,.2),transparent 16%)}
+  .vidro::after{background:linear-gradient(to bottom,transparent 30%,rgba(26,15,12,.36) 62%),linear-gradient(100deg,rgba(52,28,20,.66),rgba(44,24,17,.42) 68%,rgba(36,20,15,.24))}
+  .hero .in{max-width:none;width:50%;margin:0;padding-inline:5vw;padding-bottom:clamp(88px,20svh,210px)}
+  .hero .name{gap:clamp(18px,3.4svh,32px)}
+  .hero .name{max-width:540px}
+}
+@media (max-height:500px) and (min-width:600px) and (min-aspect-ratio:6/5){.hero{min-height:300px}.hero .in{padding-bottom:64px}.hero .name{gap:14px}}
+@media (prefers-reduced-motion:no-preference){.vidro{animation:vidro 1.3s cubic-bezier(.2,.7,.2,1) .7s both}@keyframes vidro{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}}
+/* parcerias: caixas compactas. No celular, logo ao lado do texto */
+.partners{gap:12px;max-width:560px;margin-inline:auto}
+.p-card{grid-template:auto/112px minmax(0,1fr)}
+.p-logo{height:auto;min-height:124px;padding:12px}.p-logo img{width:auto!important;max-width:100%;max-height:92px}
+.p-body{gap:5px;padding:13px 16px}.p-body h3{font-size:1.4rem}.p-body p{font-size:.84rem;line-height:1.45}
+.p-link{margin-top:4px;padding-top:8px;font-size:.78rem}.cupom{padding:2px 9px;font-size:.75rem}
+@media (min-width:860px){.partners{max-width:880px;gap:18px}.p-card{grid-template:128px 1fr/auto}.p-logo{min-height:0}.p-logo img{max-width:62%;max-height:96px}.p-body{padding:16px 18px}}
+@media (min-width:600px){.partners{margin-inline:0}#parcerias .cta{justify-content:flex-start}}
+
+/* metricas: celular de um lado, numeros do outro */
+.placar{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);gap:clamp(20px,6vw,28px);align-items:center}
+.placar .ph3d{padding:0}.placar .phone{width:100%;max-width:300px;aspect-ratio:800/1711;border-radius:24px;padding:5px;box-shadow:-10px 26px 40px -16px rgba(40,20,28,.38),0 0 0 1px rgba(255,255,255,.08) inset}
+.placar .phone .scr{border-radius:19px}
+.placar .fl{width:100%;display:flex;justify-content:center}
+.placar .metrics{grid-template-columns:1fr;row-gap:clamp(22px,6vw,30px);margin:0;padding:0}
+.placar .metric{grid-column:auto!important;border:0;padding:0;text-align:left;gap:5px}
+.placar .metric b,.placar .metric b.rg{font-size:clamp(2.2rem,11vw,3.4rem)!important}
+.placar .metric span{font-size:.88rem}
+@media (min-width:760px){.placar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,100px)}.placar .phone{border-radius:38px;padding:8px}.placar .phone .scr{border-radius:31px}.placar .metric b,.placar .metric b.rg{font-size:clamp(3.4rem,5.2vw,4.4rem)!important}.placar .metric span{font-size:1rem}}
+
+/* acabamento: alinhamento, toque confortavel, titulos equilibrados */
+.rv-on footer .rv{opacity:1;transform:none}
+.som::after{content:"";position:absolute;inset:-8px}
+.mail a{display:inline-flex;align-items:center;min-height:44px}#copyMail{min-height:44px}.top .logo{display:inline-flex;align-items:center;min-height:44px}
+.metric span,.p-body p,.sheet .sub,.lead{text-wrap:balance}
+.eyebrow{font-size:.78rem}
+@media (max-width:359px){.btn{padding-inline:14px;font-size:.88rem}}
+@media (max-height:500px) and (min-aspect-ratio:1/1){h2{font-size:3rem}.contact h2{font-size:4rem}section:not(.intro):not(#book){padding-block:44px}}
+
+#areas .area{border-top:0;padding-top:0}
+/* hero vivo: a foto desliza de lado bem devagar, a luz atravessa o vidro e passa pela frase, que flutua */
+.vidro::before{content:"";position:absolute;pointer-events:none;opacity:0}
+.brilho{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask:url(img/hero-frase.webp) 0 0/100% 100% no-repeat;mask:url(img/hero-frase.webp) 0 0/100% 100% no-repeat}.brilho i{position:absolute;inset:0 auto 0 0;width:50%;opacity:0;background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.85) 50%,transparent 75%)}
+@media (prefers-reduced-motion:no-preference){
+  .hero{--v:3.2vw}
+  .hero>img{animation:zoom 2.4s cubic-bezier(.2,.7,.2,1) both,vaga 15s 2.4s infinite}
+  .hero .name{animation:boia 7s 1.4s infinite}
+  .vidro::before{z-index:1;top:-10%;bottom:-10%;left:0;width:60%;background:linear-gradient(100deg,transparent,rgba(255,226,214,.1) 30%,rgba(255,238,230,.34) 50%,rgba(255,226,214,.1) 70%,transparent);animation:luz 9s 2.2s cubic-bezier(.45,0,.4,1) infinite}
+  .brilho i{animation:brilho 9s 3.4s ease-in-out infinite}
+  .hero.fora>img,.hero.fora .name,.hero.fora .vidro::before,.hero.fora .brilho i{animation-play-state:paused}
+}
+@media (min-width:600px) and (min-aspect-ratio:21/20){.hero{--v:1.1vw}}
+@keyframes vaga{0%{transform:none;animation-timing-function:cubic-bezier(.33,.5,.67,1)}25%{transform:translate3d(calc(var(--v) * -1.1),0,0);animation-timing-function:cubic-bezier(.37,0,.63,1)}75%{transform:translate3d(calc(var(--v) * .5),0,0);animation-timing-function:cubic-bezier(.33,0,.67,.5)}100%{transform:none}}
+@keyframes boia{0%,100%{transform:none;animation-timing-function:cubic-bezier(.37,0,.63,1)}50%{transform:translate3d(0,-9px,0);animation-timing-function:cubic-bezier(.37,0,.63,1)}}
+@keyframes luz{0%{transform:translate3d(-110%,0,0);opacity:1}55%,100%{transform:translate3d(180%,0,0);opacity:1}}
+@keyframes brilho{0%{transform:translate3d(-110%,0,0);opacity:1}32%{transform:translate3d(210%,0,0);opacity:1}33%,100%{transform:translate3d(210%,0,0);opacity:0}}
+
+/* linha fina que marca o comeco de cada secao */
+#areas,#parcerias,#numeros,#contato{position:relative}
+#areas::before,#parcerias::before,#numeros::before,#contato::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:rgba(28,26,24,.1)}
+#areas::before{left:max(var(--gutter),calc(50% - 540px));right:max(var(--gutter),calc(50% - 540px))}
+footer{border-top-color:rgba(28,26,24,.1)}
+/* contato: tres botoes lado a lado, WhatsApp cheio */
+.channels .btn{min-width:168px}
+.channels .zap{background:var(--accent);border-color:var(--accent);color:#fff}
+.channels .zap:hover{background:transparent;color:var(--accent)}
+@media (max-width:599px){.channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}.channels .btn{min-width:0;padding:0 4px;gap:.4rem;font-size:.84rem;letter-spacing:0}.channels .btn svg{width:17px;height:17px}}
+@media (max-width:359px){.channels{gap:6px}.channels .btn{font-size:.76rem;gap:.28rem}.channels .btn svg{width:15px;height:15px}}
+
+/* ===== AREAS DE ATUACAO: cada area tem nome grande e texto. Modelo e seguida pelo Meu Book; Criadora de Conteudo, pelos videos ===== */
+#areas{background:var(--paper);margin-inline:calc(var(--gutter) * -1);padding:72px var(--gutter) clamp(44px,7svh,84px)}
+#areas .sec-head{margin-bottom:clamp(26px,4svh,44px)}
+.area{display:grid;gap:14px;border-top:1px solid rgba(28,26,24,.1);padding-top:clamp(24px,3.6svh,44px)}
+.area h3{font-size:clamp(2.5rem,10.8vw,4.6rem);line-height:1;color:var(--accent)}.area h3 span{display:block;white-space:nowrap}
+.area p{font-family:var(--display);font-weight:500;font-size:clamp(1.28rem,5.4vw,1.6rem);line-height:1.34;color:var(--fg);max-width:34em}
+@media (min-width:760px){.area{grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:0 clamp(32px,6vw,90px);align-items:center}.area p{font-size:clamp(1.35rem,1.9vw,1.75rem)}}
+#divulgacoes{padding-top:72px}#divulgacoes .area{margin:0 0 clamp(30px,4.6svh,52px)}
+@media (min-width:1136px){#divulgacoes .area{margin-inline:0}}
+
+/* ===== MEU BOOK: um ensaio acontecendo (js/estudio.js, creditos-fotos.md) =====
+   Cenario fixo e ja aceso; so as fotos do painel trocam. --faixa: altura do texto acima do cenario nas telas deitadas. */
+#book{--topo:74px;--faixa:0px;--cena:calc(var(--palco) - var(--faixa) * .45);--palco:max(520px,calc(100svh - var(--topo)));padding:0;margin-inline:calc(var(--gutter) * -1);background:#0B0808}
+.palco{position:relative;height:var(--palco);overflow:hidden;background:#0B0808;color:#fff}
+.sala,.parada{position:absolute;left:0;top:var(--faixa);width:100%;height:var(--cena);display:block}
+.sala{opacity:0;transition:opacity .9s ease}.pronta .sala{opacity:1}.parada{object-fit:cover}
+/* leve queda de luz nas bordas, para os textos lerem bem */
+.palco::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(8,5,5,.6),rgba(8,5,5,.4) 14%,transparent 25%),linear-gradient(to top,rgba(8,5,5,.5),transparent 20%)}
+.fotos{position:absolute;inset:0;z-index:1;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.fotos:focus-visible{outline-offset:-6px}
+/* com a cena ligada, as fotos aparecem no painel; aqui ficam so para leitores de tela */
+.pronta .fotos .r{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.palco:not(.pronta):not(.parado) .fotos .r{visibility:hidden}
+/* sem 3D no aparelho: a mesma sala em fotografia parada, com uma foto por vez no painel */
+.parado .fotos{--e:max(calc(100vw / 756),calc(var(--palco) / 1344));display:flex;inset:calc(50% - 206 * var(--e)) auto auto 50%;height:calc(392 * var(--e));aspect-ratio:4/5;transform:translateX(-50%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:auto}
+.fala{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.parado .sala{display:none}.parado .fotos::-webkit-scrollbar{display:none}
+.parado .r{flex:none;scroll-snap-stop:always;height:100%;aspect-ratio:4/5;margin:0;scroll-snap-align:center;cursor:pointer}.parado .r img{width:100%;height:100%;object-fit:cover}
+/* textos */
+/* em pe: titulo no teto do estudio, foto embaixo */
+.palco>.in{position:absolute;inset:0;max-width:none;margin:0;z-index:2;pointer-events:none;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:0;text-align:center;padding:clamp(18px,4svh,46px) 24px clamp(22px,3.6svh,44px)}
+#book h2{color:#fff;font-size:clamp(3rem,16vw,5.6rem);line-height:.95;max-width:none;margin:0;text-shadow:0 2px 26px rgba(0,0,0,.55)}#book h2 em{color:#F4A9BB}
+@media (max-width:599px) and (max-height:700px){#book h2{font-size:2.9rem}}
+/* deitada: titulo numa faixa propria acima do cenario */
+@media (min-width:600px) and (min-aspect-ratio:21/20){
+  #book{--faixa:clamp(88px,14svh,146px)}
+  .sala,.parada{-webkit-mask-image:linear-gradient(transparent,#000 min(9svh,80px));mask-image:linear-gradient(transparent,#000 min(9svh,80px))}
+  .parada{object-position:50% 0}
+  .palco::after{background:radial-gradient(120% 95% at 50% 52%,transparent 66%,rgba(8,5,5,.34))}
+  .palco>.in{inset:0 0 auto;height:var(--faixa);grid-template:auto/auto;justify-content:center;align-content:center;padding:clamp(10px,1.8svh,20px) 28px 0}
+  #book h2{font-size:clamp(3.2rem,min(6vw,11svh),6.4rem);white-space:nowrap}
+  .parado .fotos{--e:max(calc(100vw / 1600),calc(var(--cena) / 894));inset:calc(var(--faixa) + 190 * var(--e)) auto auto calc(50% + 14 * var(--e));height:calc(404 * var(--e))}
+}
+/* a posicao da foto fica so para leitores de tela */
+#lupaN{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#lupa .lupa-pe{justify-content:center}
+.p-link span:last-child{transition:transform .25s}.p-card:hover .p-link span:last-child{transform:translate(2px,-2px)}
+.p-body{grid-template-rows:auto 1fr auto}.p-body:has(.cupom){grid-template-rows:auto auto 1fr auto}
+.cupom{justify-self:start;align-self:start;border:1px dashed var(--accent);color:var(--accent);padding:5px 12px;font-size:.85rem;font-weight:600;letter-spacing:.04em}
+.cta{margin-top:40px;display:flex;justify-content:center}
+.fonte{margin-top:36px;text-align:center;font-size:.85rem;color:var(--muted)}
+.marca{position:absolute;inset:auto 0 0;padding:64px 62px 19px 18px;background:linear-gradient(transparent,rgba(20,14,12,.72));color:#fff;font-family:var(--display);font-weight:600;font-size:1.4rem;line-height:1.05;pointer-events:none}
+.mail a{text-underline-offset:4px;text-decoration-color:var(--line)}
+.lupa{max-width:none;width:100%;height:100%;max-height:none;margin:0;border-radius:0;background:rgba(20,16,14,.95);color:#fff;overflow:hidden}
+.lupa[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;padding:60px 16px 20px;gap:16px}
+.lupa img{width:100%;height:100%;object-fit:contain;min-height:0}
+.lupa .x{color:#fff;z-index:1}
+.lupa-pe{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:1080px;margin-inline:auto}.lupa-pe div{display:flex;gap:10px}
+.lupa-pe button{width:50px;height:50px;border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;font:400 1.2rem var(--body);cursor:pointer}.lupa-pe button:hover{background:#fff;color:var(--fg)}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -275,80 +443,109 @@ html.lock{overflow:hidden}
 <div class="vin" id="vin" aria-hidden="true"><b>Bell</b></div>
 <script>(function(){var v=document.getElementById("vin");if(!v)return;var on=0;function go(){if(on)return;on=1;v.classList.add("go");setTimeout(function(){v.classList.add("fim")},1700)}
 function pronto(){if(document.visibilityState!=="visible"){document.addEventListener("visibilitychange",pronto,{once:true});return}requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,120)})})}
-if(document.readyState==="complete")pronto();else addEventListener("load",pronto);setTimeout(go,9000)})();</script>
+if(document.fonts&&document.fonts.load)document.fonts.load("italic 500 80px 'Cormorant Garamond'").then(pronto,pronto);else pronto();setTimeout(pronto,1500)})();</script>
 <noscript><style>.vin{display:none}</style></noscript>
 
 <header class="top">
   <div class="in">
-    <a class="logo" href="#topo" id="topo" aria-label="Bell, início">Bell</a>
-    <button class="btn" type="button" data-open data-track="parcerias">Parcerias <span class="ar" aria-hidden="true">↗</span></button>
+    <a class="logo" href="#top" aria-label="Bell, voltar ao início">Bell</a>
+    <button class="barras" id="abreMenu" type="button" aria-label="Abrir menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
   <div class="prog" aria-hidden="true"></div>
 </header>
 
 <main>
   <div class="hero">
-    <img src="img/hero-hd.webp" alt="Bell, de cabelo longo e ondulado, com as mãos nos cabelos" width="1000" height="1144" fetchpriority="high">
+    <img src="img/hero-nova.webp" alt="Bell, de cabelo longo e ondulado, com as mãos nos cabelos" width="1900" height="2114" fetchpriority="high">
+    <div class="vidro" aria-hidden="true"><canvas></canvas></div>
     <div class="in">
       <div></div>
       <div></div>
       <div class="name">
-        <h1>Bell</h1>
-        <span class="tag">A blogueira do Bom Jardim</span>
+        <h1><img src="img/hero-frase.webp" width="1200" height="388" alt="Modelo &amp; Criadora de conteúdo" fetchpriority="high" decoding="async"><span class="brilho" aria-hidden="true"><i></i></span></h1>
       </div>
     </div>
   </div>
 
-  <div class="in">
-    <section class="intro" id="sobre">
-      <div class="txt">
-        <h2>E aí, <em>Irmãs!</em> 💗</h2>
-        <p class="big">Prazer, eu sou Isabelle Girão, mas pode me chamar de Bell!</p>
-        <p>Sou influenciadora digital e modelo, apaixonada por comunicação, criatividade e por compartilhar experiências.</p>
-        <p>Por meio das minhas redes sociais, compartilho momentos da minha rotina, descobertas e conteúdos que refletem minha personalidade e meu estilo de vida.</p>
-        <p>Acredito que a influência vai muito além de divulgar produtos ou serviços. É sobre criar conexões genuínas, transmitir confiança e transformar experiências em histórias que despertam identificação.</p>
-        <p>Meu propósito é conectar pessoas e marcas por meio de conteúdos autênticos, criativos e estratégicos, construindo parcerias que façam sentido e experiências que aproximem.</p>
-        <p class="big">Sejam muito bem-vindas! É um prazer ter vocês aqui! 💗</p>
+  <section class="intro" id="sobre">
+  <div class="nuvem" aria-hidden="true"><i></i><i></i></div>
+  <div class="cartao">
+    <figure class="foto"><img src="img/feed2-2x.webp" alt="Bell sorrindo com um buquê de rosas vermelhas nos braços" width="720" height="803" loading="lazy"></figure>
+    <h2 class="ola">E aí, <em>irmãs</em>!</h2>
+    <p class="nome">Eu sou <em>Isabelle Girão</em>, mas pode me chamar de&nbsp;<em>Bell!</em></p>
+    <p class="b1">A <em>Blogueira do Bom Jardim</em>, apaixonada por <em>comunicação, criatividade e por compartilhar experiências</em>. Nas minhas <em>redes sociais</em>, compartilho momentos da minha rotina, descobertas e <em>conteúdos</em> sobre <em>moda, beleza e lifestyle</em>, sempre trazendo um pouco da minha personalidade e do meu estilo de vida.</p>
+    <p class="b2">Entre <em>moda, beleza e lifestyle</em>, desenvolvo produções que unem criatividade e identidade, explorando diferentes formas de apresentar <em>tendências</em>.</p>
+    <p class="b3">Cada <em>parceria</em> é uma oportunidade de valorizar marcas por meio de uma comunicação relevante, que <em>transmite valor e aproxima pessoas.</em></p>
+    <p class="mao">Sejam muito bem-vindas!</p>
+  </div>
+</section>
+
+  <!-- ÁREAS DE ATUAÇÃO: para incluir outra área, repita o bloco <article class="area"> -->
+  <section id="areas">
+    <div class="in">
+      <div class="sec-head"><h2>Áreas de <em>Atuação.</em></h2></div>
+      <article class="area">
+        <h3>Modelo</h3>
+        <p>Atuação em campanhas publicitárias, ensaios fotográficos, provadores de moda, apresentação de peças e divulgação de coleções.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="band soft">
+    <section id="book">
+      <div class="palco" id="palco">
+        <canvas class="sala" id="sala" aria-hidden="true"></canvas>
+        <noscript><img class="parada" src="img/estudio/cena-pc-m.webp" alt="" width="1600" height="894"></noscript>
+        <div class="fotos" id="fotos" tabindex="0" role="region" aria-label="Fotos do book da Bell projetadas no painel de um estúdio, trocando sozinhas. Use as setas para trocar de foto e Enter para ampliar">
+            <figure class="r"><img data-src="img/book1.webp" data-hd="img/hd/book1.webp" alt="Bell com conjunto jeans claro em um café cercado de plantas" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book13.webp" data-hd="img/hd/book13.webp" alt="Bell de blusa rosa franzida e short branco acetinado, com joias douradas" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book14.webp" data-hd="img/hd/book14.webp" alt="Bell em retrato, com rabo de cavalo alto e delineado gatinho" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book15.webp" data-hd="img/hd/book15.webp" alt="Bell de frente, ajeitando uma armação de óculos fina e dourada" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book4.webp" data-hd="img/hd/book4.webp" alt="Bell de macacão branco e óculos escuros em um jardim" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book16.webp" data-hd="img/hd/book16.webp" alt="Bell de vestido nude frente única, com a mão no cabelo" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book6.webp" data-hd="img/hd/book6.webp" alt="Bell de cabelo loiro volumoso em um salão" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book17.webp" data-hd="img/hd/book17.webp" alt="Bell de colete preto, com as mãos no cabelo loiro volumoso" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book8.webp" data-hd="img/hd/book8.webp" alt="Bell de biquíni verde entre as pedras, na beira do mar" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book18.webp" data-hd="img/hd/book18.webp" alt="Bell de blusa vermelha plissada, short branco e bolsa vermelha" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book3.webp" data-hd="img/hd/book3.webp" alt="Bell em close, ajeitando uma armação de óculos de grau" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book19.webp" data-hd="img/hd/book19.webp" alt="Bell em close de maquiagem, com unhas vermelhas junto ao rosto" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book20.webp" data-hd="img/hd/book20.webp" alt="Bell de blusa marrom de um ombro só e short branco, com pulseiras douradas" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book5.webp" data-hd="img/hd/book5.webp" alt="Bell deitada na areia, com calça listrada e top marrom" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book21.webp" data-hd="img/hd/book21.webp" alt="Bell de vestido nude, olhando para o lado com a mão no cabelo" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/feed1.webp" data-hd="img/hd/feed1.webp" alt="Bell com jaqueta preta de couro e cabelo loiro volumoso" loading="lazy" decoding="async" width="720" height="791"></figure>
+            <figure class="r"><img data-src="img/book22.webp" data-hd="img/hd/book22.webp" alt="Bell usando uma armação de óculos com pedras e segurando outra" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book2.webp" data-hd="img/hd/book2.webp" alt="Bell de biquíni preto na praia, com céu azul ao fundo" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book23.webp" data-hd="img/hd/book23.webp" alt="Bell em close, com delineado preto e batom rosado" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book7.webp" data-hd="img/hd/book7.webp" alt="Bell de top jeans, olhando de lado entre as folhagens" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book24.webp" data-hd="img/hd/book24.webp" alt="Bell de lado, segurando a haste de uma armação de óculos dourada" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book25.webp" data-hd="img/hd/book25.webp" alt="Bell com rabo de cavalo alto e luz suave no rosto" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book11.webp" data-hd="img/hd/book11.webp" alt="Bell de cabelo loiro em um salão, com a mão no cabelo" loading="lazy" decoding="async" width="800" height="1000"></figure>
+            <figure class="r"><img data-src="img/book9.webp" data-hd="img/hd/book9.webp" alt="Bell em close, com uma armação de óculos preta" loading="lazy" decoding="async" width="800" height="1000"></figure>
+        </div>
+        <div class="in sec-head"><h2>Meu <em>Book.</em></h2></div>
       </div>
-      <figure class="photo">
-        <img src="img/beleza-hd.webp" alt="Bell se maquiando, com bobes no cabelo" loading="lazy" width="760" height="924">
-      </figure>
     </section>
   </div>
 
-  <div class="band soft">
+  <!-- ÁREAS DE ATUAÇÃO: Criadora de Conteúdo, com os vídeos -->
+  <div class="band">
     <div class="in">
-      <section id="book">
-        <div class="sec-head"><h2>Meu <em>book.</em></h2></div>
-        <div class="mq" tabindex="0" role="region" aria-label="Fotos do book da Bell, arraste para o lado"><div class="track" data-roll>
-        <figure class="r ph"><img src="img/book1.webp" alt="Bell com conjunto jeans claro em um café cercado de plantas" loading="lazy" decoding="async" width="800" height="1000"></figure>
-        <figure class="r ph"><img src="img/book2.webp" alt="Bell de biquíni preto na praia, com céu azul ao fundo" loading="lazy" decoding="async" width="800" height="1000"></figure>
-        <figure class="r ph"><img src="img/book3.webp" alt="Bell em close, ajeitando uma armação de óculos de grau" loading="lazy" decoding="async" width="800" height="1000"></figure>
-        <figure class="r ph"><img src="img/book4.webp" alt="Bell de macacão branco e óculos escuros em um jardim" loading="lazy" decoding="async" width="800" height="1000"></figure>
-        <figure class="r ph"><img src="img/book5.webp" alt="Bell deitada na areia, com calça listrada e top marrom" loading="lazy" decoding="async" width="800" height="1000"></figure>
-        <figure class="r ph"><img src="img/book6.webp" alt="Bell de cabelo loiro volumoso em um salão" loading="lazy" decoding="async" width="800" height="1000"></figure>
-        <figure class="r ph"><img src="img/feed1.webp" alt="Bell com jaqueta preta de couro e cabelo loiro volumoso" loading="lazy" decoding="async" width="720" height="791"></figure>
-        <figure class="r ph"><img src="img/feed2.webp" alt="Bell sorrindo com um buquê de rosas vermelhas" loading="lazy" decoding="async" width="720" height="803"></figure>
-        <figure class="r ph"><img src="img/feed3.webp" alt="Bell no aeroporto com uma mala rosa" loading="lazy" decoding="async" width="720" height="977"></figure>
-        </div></div>
-        <div class="mq" tabindex="0" role="region" aria-label="Fotos do book da Bell, arraste para o lado"><div class="track" data-roll="rev">
-        <figure class="r ph"><img src="img/book7.webp" alt="Bell de top jeans, olhando de lado entre as folhagens" loading="lazy" decoding="async" width="800" height="1000"></figure>
-        <figure class="r ph"><img src="img/book8.webp" alt="Bell de biquíni verde entre as pedras, na beira do mar" loading="lazy" decoding="async" width="800" height="1000"></figure>
-        <figure class="r ph"><img src="img/book9.webp" alt="Bell em close, com uma armação de óculos preta" loading="lazy" decoding="async" width="800" height="1000"></figure>
-        <figure class="r ph"><img src="img/book10.webp" alt="Bell sorrindo e comendo um salgado em um estúdio claro" loading="lazy" decoding="async" width="800" height="1000"></figure>
-        <figure class="r ph"><img src="img/book11.webp" alt="Bell de cabelo loiro em um salão, com a mão no cabelo" loading="lazy" decoding="async" width="800" height="1000"></figure>
-        <figure class="r ph"><img src="img/book12.webp" alt="Bell sentada em um salão, com o cabelo loiro sendo ajeitado" loading="lazy" decoding="async" width="800" height="1000"></figure>
-        <figure class="r ph"><img src="img/feed4.webp" alt="Bell de lenço e óculos escuros em um passeio" loading="lazy" decoding="async" width="720" height="810"></figure>
-        <figure class="r ph"><img src="img/feed5.webp" alt="Bell correndo na rua, de óculos escuros" loading="lazy" decoding="async" width="720" height="812"></figure>
-        </div></div>
-      </section>
-    </div>
-  </div>
-
-  <div class="marq" role="img" aria-label="Marcas parceiras: CB iPhones, CB Bronzeamento e B7 Body Fitness">
-    <div class="marq-track" aria-hidden="true">
-      <div class="mg"><span>CB iPhones</span><i aria-hidden="true">✦</i><span>CB Bronzeamento</span><i aria-hidden="true">✦</i><span>B7 Body Fitness</span><i aria-hidden="true">✦</i><span>CB iPhones</span><i aria-hidden="true">✦</i><span>CB Bronzeamento</span><i aria-hidden="true">✦</i><span>B7 Body Fitness</span><i aria-hidden="true">✦</i></div>
-      <div class="mg"><span>CB iPhones</span><i aria-hidden="true">✦</i><span>CB Bronzeamento</span><i aria-hidden="true">✦</i><span>B7 Body Fitness</span><i aria-hidden="true">✦</i><span>CB iPhones</span><i aria-hidden="true">✦</i><span>CB Bronzeamento</span><i aria-hidden="true">✦</i><span>B7 Body Fitness</span><i aria-hidden="true">✦</i></div>
+    <section id="divulgacoes">
+      <article class="area">
+        <h3>Criação <span>de conteúdo</span></h3>
+        <p>Divulgação de marcas, produtos e serviços por meio das redes sociais, incluindo parcerias comerciais, recebidos, collabs e ações promocionais.</p>
+      </article>
+      <div class="reels" tabindex="0" role="region" aria-label="Vídeos de divulgação, arraste para o lado">
+        <div class="vc9"><video src="vid/clip1.mp4" poster="vid/p1.webp" muted loop playsinline preload="none" aria-label="Vídeo de divulgação do Rancho do Picuí Burger"></video><span class="marca">Rancho do Picuí Burger</span><button type="button" class="som" aria-pressed="false" aria-label="Ativar som"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button></div>
+        <div class="vc9"><video src="vid/clip2.mp4" poster="img/baratao.webp" muted loop playsinline preload="none" aria-label="Vídeo de divulgação do Baratão Supermercado"></video><span class="marca">Baratão Supermercado</span><button type="button" class="som" aria-pressed="false" aria-label="Ativar som"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button></div>
+        <div class="vc9"><video src="vid/clip3.mp4" poster="vid/p3.webp" muted loop playsinline preload="none" aria-label="Vídeo de divulgação da CB iPhones"></video><span class="marca">CB iPhones</span><button type="button" class="som" aria-pressed="false" aria-label="Ativar som"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button></div>
+        <div class="vc9"><video src="vid/clip4.mp4" poster="vid/p4.webp" muted loop playsinline preload="none" aria-label="Vídeo de divulgação da CB Bronzeamento"></video><span class="marca">CB Bronzeamento</span><button type="button" class="som" aria-pressed="false" aria-label="Ativar som"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button></div>
+        <div class="vc9"><video src="vid/novo1.mp4" poster="img/novo2.webp" muted loop playsinline preload="none" aria-label="Vídeo de divulgação de uma loja de bolsas"></video><span class="marca">Loja de bolsas</span><button type="button" class="som" aria-pressed="false" aria-label="Ativar som"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button></div>
+        <div class="vc9"><video src="vid/novo2.mp4" poster="img/novo3.webp" muted loop playsinline preload="none" aria-label="Vídeo de divulgação da Ótica JR"></video><span class="marca">Ótica JR</span><button type="button" class="som" aria-pressed="false" aria-label="Ativar som"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button></div>
+        <div class="vc9"><video src="vid/novo3.mp4" poster="img/novo4.webp" muted loop playsinline preload="none" aria-label="Vídeo de divulgação do Super Casa da Hortifruti"></video><span class="marca">Super Casa da Hortifruti</span><button type="button" class="som" aria-pressed="false" aria-label="Ativar som"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button></div>
+      </div>
+      <div class="cta"><button class="btn" type="button" data-open data-track="quero_video">Quero fechar uma Divulgação <span class="ar" aria-hidden="true">↗</span></button></div>
+    </section>
     </div>
   </div>
 
@@ -361,30 +558,32 @@ if(document.readyState==="complete")pronto();else addEventListener("load",pronto
         </div>
         <div class="partners">
           <a class="p-card" href="https://www.instagram.com/cbiphonesce" target="_blank" rel="noopener" data-track="parceiro_cbiphones">
-            <img class="cbi" src="img/cbiphones.webp" alt="Bell sorrindo diante do letreiro dourado e preto da CB iPhones" loading="lazy" width="941" height="1186">
+            <span class="p-logo "><img src="img/marcas/cbiphones.webp" alt="Logo da CB iPhones" loading="lazy" width="301" height="462" style="width:124px"></span>
             <div class="p-body">
               <h3>CB iPhones</h3>
-              <p>Loja de iPhones parceira.</p>
+              <p>Loja especializada em iPhones, em Fortaleza.</p>
               <span class="p-link"><span>Ver @cbiphonesce</span><span aria-hidden="true">↗</span></span>
             </div>
           </a>
           <a class="p-card" href="https://www.instagram.com/cbbronzeamento" target="_blank" rel="noopener" data-track="parceiro_cbbronzeamento">
-            <img class="cbb" src="img/cbbronze.webp" alt="Bell de vestido vermelho no espaço da CB Bronzeamento" loading="lazy" width="720" height="1280">
+            <span class="p-logo sol"><img src="img/marcas/clube-do-bronze.webp" alt="Logo do Clube do Bronze" loading="lazy" width="480" height="352" style="width:214px"></span>
             <div class="p-body">
               <h3>CB Bronzeamento</h3>
-              <p>Estúdio de bronzeamento parceiro.</p>
+              <p>Estúdio de bronzeamento em Fortaleza.</p>
               <span class="p-link"><span>Ver @cbbronzeamento</span><span aria-hidden="true">↗</span></span>
             </div>
           </a>
           <a class="p-card" href="https://www.instagram.com/b7bodyfitness" target="_blank" rel="noopener" data-track="parceiro_b7">
-            <img class="b7" src="img/b7.webp" alt="Bell na entrada da academia B7 Body Fitness, com o braço levantado" loading="lazy" width="900" height="1116">
+            <span class="p-logo "><img src="img/marcas/b7.webp" alt="Logo da B7 Body Fitness" loading="lazy" width="716" height="139" style="width:262px"></span>
             <div class="p-body">
               <h3>B7 Body Fitness</h3>
-              <p>Rede de academias parceira. Meus seguidores têm 10% off com a B7.</p>
+              <p>Rede de academias com unidades em vários bairros de Fortaleza. Com o meu cupom, você ganha 10% de desconto.</p>
+              <span class="cupom">Cupom BELL10</span>
               <span class="p-link"><span>Ver @b7bodyfitness</span><span aria-hidden="true">↗</span></span>
             </div>
           </a>
         </div>
+        <div class="cta"><button class="btn solid" type="button" data-open data-track="marca_aqui">Quero fechar uma Parceria <span class="ar" aria-hidden="true">↗</span></button></div>
       </section>
     </div>
   </div>
@@ -394,42 +593,30 @@ if(document.readyState==="complete")pronto();else addEventListener("load",pronto
     <section id="numeros">
       <!-- NÚMEROS: atualize aqui os valores do painel do Instagram -->
       <div class="sec-head"><h2>Minhas <em>métricas.</em></h2></div>
+      <div class="placar">
+      <div class="ph3d"><a class="fl" href="https://www.instagram.com/_bellnascimento" target="_blank" rel="noopener" data-track="insta_phone" aria-label="Abrir o Instagram da Bell"><div class="phone" id="phone"><div class="scr"><img src="img/perfil2.webp" alt="Perfil de Bell no Instagram" width="800" height="1711" decoding="sync" style="background:url(data:image/webp;base64,UklGRqIDAABXRUJQVlA4IJYDAACQEQCdASooAFYAPt1YpE2opKMiMBcccRAbiWIAwYhLR4Wo3wHPG6cBAqmqgrAxdtB9L0V9M20cfqA/HdHZfZ7GLhlGZftch3aaLn0VeEeifnC2XWjwchTlfq9Z4Qy8GHDoYZcI4x5MGi7k4+7zrCJn954jVZSEYcYL2Z+cWyHyMm5tGrAt/svoe6umBN/gfzjRm3/o6AD++ugk0MhaAFZ7xiK62DzWWXfu/UYYe8OtZxA7BO0wO1lNh+ZDLiHagTpQDWEHdjSCaqGdo5m/BvFrGmWOPm1kK7G2b0QaAGo9kKJAOCjxpN9AjrESSHlzMG1ce/2GQNAh6m4+LQBQJry3za2N5xIdqCwoopmIM71oKzJM5CZlFiLAHRuyF8vuFse3Zlsa8JIjr8CjerwvcKMrhZtQi71gVS6Rl+9ANaQhElPuPI9qbdPfzvhSHfmIt939fUxAuKwFsdQXH8Shvv16JeEZTbGLW9tQbyDvsGFry+ZPljIMVS5hBwmppOYGzdo6Pw7xzbXWmn+sVMBKlCwLSirU6f8RxZkybP8XTSgbsL9jWjqJkxE6z/x65SDf2nmFwfP/rU5y3c+0hiAVCzjeGuoUexuM4ssw2aMap5o/7i/jHH4b1zjze4uP0rjiRKboY6IN48GHlbMWgatshgDlYAKbfFM7cWHlmTpM3qjvWKmbHyFF8UBuQm9BQSsPYgEZ0rlPZ/IY266oqEpONtvOBELjRTeLSUrn6DVWXdlXPMTRS7W3hDFR1V/ttbqqZFxgIuOqj1RGgj4SDAgl7XubqlheYx8vUChLYBEpMnJBZPBs8MlpSRiQrP+b+QAhebRUxLcnShpVGT5fgD7/IdIT88rZtXaYTkErqvt+M73eWismdXNvR+iyhoEfKR9wh2j2zC/Y/jKkoTKMpFyXfestMa1W0fvVppML+R1pf3KAyvu4dtNrIDKxogKW238+nl31UaoAReFqbm5DCpJp9bYccXSBpPKSqpa8WFiU3l2iKRKe+MUTUEEMpjaxVuFwKrXGYdWVMCM3J7CBKwMvhpUAERc7Pb+F0Ek/ubkn14ljR0VZ9cROt8oTQMAZfrbCkAGt2lMf13/5QZZaaRoGXTKP6wIav3PTO2Fw0N93e0n2bgm2z7CSYav2SNPj1KF1l0G5048bqZNjY2DicbQ/uKssLsB0C45zEGbLUJHyPrXYBioB9fPVr4xUgkPOayNdgChz81oAAAA=) center/100% 100%"></div></div></a></div>
       <div class="metrics">
-        <div class="metric"><b data-n="15.7" data-d="1" data-suf=" mi">15,7<small> mi</small></b><span>visualizações nos últimos 30 dias</span></div>
-        <div class="metric"><b data-n="52" data-d="0" data-suf=" mil">52<small> mil</small></b><span>seguidores no Instagram</span></div>
+        <div class="metric"><b data-n="15.7" data-d="1" data-suf=" mi">15,7<small> mi</small></b><span>visualizações no Instagram nos últimos 30 dias</span></div>
+        <div class="metric"><b data-n="52.2" data-d="1" data-suf=" mil">52,2<small> mil</small></b><span>seguidores no Instagram</span></div>
         <div class="metric"><b data-n="16357" data-d="0" data-pre="+">+16.357</b><span>novos seguidores em 30 dias</span></div>
         <div class="metric"><b class="rg">8–10<small> mil</small></b><span>visualizações por story</span></div>
         <div class="metric"><b data-n="80" data-d="0" data-suf="%">80<small>%</small></b><span>do meu alcance é feminino</span></div>
       </div>
-      <div class="ph3d"><a class="fl" href="https://www.instagram.com/_bellnascimento" target="_blank" rel="noopener" data-track="insta_phone" aria-label="Abrir o Instagram da Bell"><div class="phone" id="phone"><div class="scr"><img src="img/novo1.webp" alt="Perfil de Bell no Instagram" width="640" height="1250" loading="lazy" decoding="async"></div></div></a></div>
-    </section>
-    </div>
-  </div>
-
-  <div>
-    <div class="in">
-    <section id="divulgacoes">
-      <div class="sec-head"><h2>Parcerias e <em>divulgações.</em></h2></div>
-      <div class="reels" tabindex="0" role="region" aria-label="Vídeos de divulgação, arraste para o lado">
-        <div class="vc9"><video src="vid/clip1.mp4" poster="vid/p1.webp" muted loop playsinline preload="none" aria-label="Vídeo de divulgação do Rancho do Picuí Burger"></video><button type="button" class="som" aria-pressed="false" aria-label="Ativar som"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button></div>
-        <div class="vc9"><video src="vid/clip2.mp4" poster="vid/p2.webp" muted loop playsinline preload="none" aria-label="Vídeo de divulgação da Bell"></video><button type="button" class="som" aria-pressed="false" aria-label="Ativar som"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button></div>
-        <div class="vc9"><video src="vid/clip3.mp4" poster="vid/p3.webp" muted loop playsinline preload="none" aria-label="Vídeo de divulgação da CB iPhones"></video><button type="button" class="som" aria-pressed="false" aria-label="Ativar som"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button></div>
-        <div class="vc9"><video src="vid/clip4.mp4" poster="vid/p4.webp" muted loop playsinline preload="none" aria-label="Vídeo de divulgação da CB Bronzeamento"></video><button type="button" class="som" aria-pressed="false" aria-label="Ativar som"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button></div>
-        <div class="vc9"><video src="vid/novo1.mp4" poster="img/novo2.webp" muted loop playsinline preload="none" aria-label="Vídeo de divulgação de uma loja de bolsas"></video><button type="button" class="som" aria-pressed="false" aria-label="Ativar som"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button></div>
-        <div class="vc9"><video src="vid/novo2.mp4" poster="img/novo3.webp" muted loop playsinline preload="none" aria-label="Vídeo de divulgação da Ótica JR"></video><button type="button" class="som" aria-pressed="false" aria-label="Ativar som"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button></div>
-        <div class="vc9"><video src="vid/novo3.mp4" poster="img/novo4.webp" muted loop playsinline preload="none" aria-label="Vídeo de divulgação do Super Casa da Hortifruti"></video><button type="button" class="som" aria-pressed="false" aria-label="Ativar som"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button></div>
       </div>
     </section>
     </div>
   </div>
 
-  <div class="band">
+  <div class="band soft">
     <div class="in">
     <section class="contact" id="contato">
       <span class="eyebrow">Contato</span>
       <h2>Vamos criar <em>juntas.</em></h2>
       <p class="lead">Tem uma ideia ou quer apresentar sua marca para o meu público? Vamos tirar esse projeto do papel e criar algo especial. Entre em contato e vamos conversar. 💌</p>
       <div class="channels">
+        <button class="btn zap" type="button" data-open data-track="contato_whatsapp" aria-label="Chamar no WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp</button>
         <a class="btn" href="https://www.instagram.com/_bellnascimento" target="_blank" rel="noopener" data-track="canal_instagram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
           Instagram</a>
@@ -437,7 +624,7 @@ if(document.readyState==="complete")pronto();else addEventListener("load",pronto
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
           TikTok</a>
       </div>
-      <div class="mail"><code id="mailaddr">isabelenascentogirao@gmail.com</code><button type="button" id="copyMail" data-track="copiar_email">Copiar e-mail</button></div>
+      <div class="mail"><a href="mailto:isabelenascentogirao@gmail.com" data-track="email"><code id="mailaddr">isabelenascentogirao@gmail.com</code></a><button type="button" id="copyMail" data-track="copiar_email">Copiar e-mail</button></div>
       <p class="copied" id="copied" role="status"></p>
     </section>
     </div>
@@ -451,6 +638,12 @@ if(document.readyState==="complete")pronto();else addEventListener("load",pronto
   </footer>
 </div>
 
+<dialog class="menu" id="menu" aria-label="Menu">
+  <button class="x" type="button" id="fechaMenu" aria-label="Fechar menu">×</button>
+  <nav aria-label="Seções"><a href="#sobre">Sobre</a><a href="#areas">Áreas de Atuação</a><a href="#book">Book</a><a href="#divulgacoes">Conteúdo</a><a href="#parcerias">Parcerias</a><a href="#numeros">Métricas</a><a href="#contato">Contato</a></nav>
+  <button class="btn solid" type="button" id="menuParceria" data-track="menu_parcerias">VAMOS PRODUZIR?</button>
+</dialog>
+
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <div class="sheet">
     <button class="x" type="button" data-close aria-label="Fechar">×</button>
@@ -463,6 +656,12 @@ if(document.readyState==="complete")pronto();else addEventListener("load",pronto
       <a class="btn solid" id="wa" href="#" target="_blank" rel="noopener" data-track="modal_whatsapp" style="width:100%">Chamar no WhatsApp <span class="ar" aria-hidden="true">↗</span></a>
     </form>
   </div>
+</dialog>
+
+<dialog class="lupa" id="lupa" aria-label="Foto ampliada">
+  <button class="x" type="button" id="lupaX" aria-label="Fechar">×</button>
+  <img id="lupaImg" src="data:," alt="">
+  <div class="lupa-pe"><span id="lupaN"></span><div><button type="button" id="lupaA" aria-label="Foto anterior">←</button><button type="button" id="lupaP" aria-label="Próxima foto">→</button></div></div>
 </dialog>
 
 <script>
@@ -490,6 +689,8 @@ $("#form").addEventListener("input",atualizar);
 $("#form").addEventListener("submit",e=>e.preventDefault());
 atualizar();
 
+/* com uma janela aberta a barra de rolagem some: guarda a largura dela para a pagina nao pular */
+const barraLat=()=>{if(!document.documentElement.classList.contains("lock"))document.documentElement.style.setProperty("--barra",Math.max(0,innerWidth-document.documentElement.clientWidth)+"px")};addEventListener("resize",barraLat);addEventListener("load",barraLat);barraLat();
 /* modal */
 const dlg=$("#dlg");
 function abrir(){
@@ -499,8 +700,22 @@ function abrir(){
 function fechar(){dlg.close();document.documentElement.classList.remove("lock")}
 document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",abrir));
 dlg.querySelector("[data-close]").addEventListener("click",fechar);
-dlg.addEventListener("click",e=>{if(e.target===dlg)fechar()});
+let fora=false;dlg.addEventListener("pointerdown",e=>{fora=e.target===dlg});
+dlg.addEventListener("click",e=>{if(e.target===dlg&&fora&&e.detail<2)fechar();fora=false});
 dlg.addEventListener("close",()=>document.documentElement.classList.remove("lock"));
+
+/* menu */
+(function(){
+  const m=$("#menu"),b=$("#abreMenu");
+  const sai=()=>{if(m.open)m.close()};
+  b.addEventListener("click",()=>{if(typeof m.showModal==="function")m.showModal();else m.setAttribute("open","");b.setAttribute("aria-expanded","true");document.documentElement.classList.add("lock")});
+  $("#fechaMenu").addEventListener("click",sai);
+  m.addEventListener("click",e=>{if(e.target===m){const r=m.getBoundingClientRect();if(e.clientX<r.left)sai()}});
+  m.addEventListener("close",()=>{b.setAttribute("aria-expanded","false");if(!dlg.open)document.documentElement.classList.remove("lock")});
+  /* fecha antes de rolar, para a pagina poder andar ate a secao */
+  m.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",e=>{const s=document.querySelector(a.getAttribute("href"));if(!s)return;e.preventDefault();sai();document.documentElement.classList.remove("lock");history.pushState(null,"",a.getAttribute("href"));s.scrollIntoView();s.setAttribute("tabindex","-1");s.focus({preventScroll:true})}));
+  $("#menuParceria").addEventListener("click",()=>{sai();abrir()});
+})();
 
 /* copiar e-mail */
 $("#copyMail").addEventListener("click",async()=>{
@@ -509,38 +724,79 @@ $("#copyMail").addEventListener("click",async()=>{
   catch(e){const r=document.createRange();r.selectNodeContents($("#mailaddr"));const s=getSelection();s.removeAllRanges();s.addRange(r);out.textContent="Endereço selecionado. Use copiar do seu aparelho."}
 });
 
-/* rolagem em loop, sem fim: arrasta com o dedo ou mouse, pausa 5 s ao tocar */
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function roll(t,hold){
-  const box=t.parentElement,base=[...t.children],dir=t.dataset.roll==="rev"?-1:1;
-  const setW=()=>{const b=t.children[base.length];return b?b.offsetLeft-t.children[0].offsetLeft:0};
-  const copiar=()=>base.forEach(c=>{const k=c.cloneNode(true);k.setAttribute("aria-hidden","true");k.querySelectorAll("img").forEach(i=>{i.alt="";i.loading="lazy"});k.querySelectorAll("video").forEach(v=>{v.preload="none";v.removeAttribute("aria-label")});t.appendChild(k)});
-  copiar();
-  for(let n=0;n<8&&t.offsetWidth<setW()+Math.max(innerWidth,screen.width||0)+240;n++)copiar();
-  box.classList.add("on");
-  let x=0,ate=0,ult=0,p=null,vis=true;
-  let hc=0;const draw=()=>{const h=hc||(hc=setW());if(h>0){x=((x%h)+h)%h;t.style.transform="translate3d("+(-x)+"px,0,0)"}};
-  const parar=()=>{ate=performance.now()+5000};
-  box.addEventListener("pointerdown",e=>{if(e.button)return;p={id:e.pointerId,sx:e.clientX,sy:e.clientY,lx:e.clientX,drag:false}});
-  box.addEventListener("pointermove",e=>{if(!p||e.pointerId!==p.id)return;if(!p.drag&&Math.abs(e.clientX-p.sx)>6){p.drag=true;try{box.setPointerCapture(p.id)}catch(_){}}if(p.drag){x-=e.clientX-p.lx;draw()}p.lx=e.clientX});
-  box.addEventListener("pointerup",e=>{if(p&&e.pointerId===p.id){if(p.drag||Math.abs(e.clientY-p.sy)<8)parar();p=null}});
-  box.addEventListener("pointercancel",()=>{if(p&&p.drag)parar();p=null});
-  addEventListener("pointerup",()=>{if(p&&!p.drag)p=null});
-  box.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();x+=e.deltaX;parar();draw()},{passive:false});
-  box.addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;e.preventDefault();x+=e.key==="ArrowRight"?200:-200;parar();draw()});
-  box.addEventListener("contextmenu",e=>e.preventDefault());
-  box.addEventListener("focus",()=>{box.scrollLeft=0});
-  if("IntersectionObserver" in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:"200px 0px"}).observe(box);
-  addEventListener("resize",()=>{hc=0;draw()});addEventListener("load",()=>{hc=0});
-  box.addEventListener("scroll",()=>{if(box.scrollLeft)box.scrollLeft=0},{passive:true});
-  (function run(now){
-    if(!vis||document.hidden){ult=now;requestAnimationFrame(run);return}
-    const dt=Math.max(0,Math.min(now-(ult||now),60));ult=now;
-    if(!reduced&&!p&&vis&&!document.hidden&&now>=ate&&!(hold&&(()=>{try{return hold()}catch(_){return false}})()))x+=dir*dt*.045;
-    draw();requestAnimationFrame(run);
-  })(performance.now());
-}
-document.querySelectorAll("[data-roll]").forEach(t=>roll(t));
+/* foto ampliada do book */
+const lupa=(function(){
+  const L=$("#lupa"),I=$("#lupaImg"),fs=[...document.querySelectorAll("#book .r img")].map(i=>({s:i.dataset.src,g:i.dataset.hd||"",a:i.alt}));
+  let n=0,tx=null;
+  const SU="cubic-bezier(.2,.7,.2,1)",mexe=(el,q,d)=>!reduced&&el.animate?el.animate(q,{duration:d,easing:SU}):null;
+  const ver=(i,d)=>{n=(i+fs.length)%fs.length;I.src=fs[n].s;I.alt=fs[n].a;const g=fs[n].g,eu=n;if(g){const h=new Image();h.onload=()=>{if(eu===n&&L.open)I.src=g};h.src=g}$("#lupaN").textContent=(n+1)+" de "+fs.length;if(d)mexe(I,[{opacity:0,transform:"translateX("+d*26+"px)"},{opacity:1,transform:"none"}],380)};
+  let saindo=false;const fechar=()=>{if(saindo)return;const a=mexe(L,[{opacity:1},{opacity:0}],240);if(!a){L.close();return}saindo=true;mexe(I,[{transform:"none"},{transform:"scale(.96)"}],240);a.onfinish=a.oncancel=()=>{saindo=false;L.close()}};
+  $("#lupaA").onclick=()=>ver(n-1,-1);$("#lupaP").onclick=()=>ver(n+1,1);$("#lupaX").onclick=fechar;
+  L.addEventListener("click",e=>{if(e.target===L)fechar()});L.addEventListener("cancel",e=>{e.preventDefault();fechar()});
+  L.addEventListener("close",()=>document.documentElement.classList.remove("lock"));
+  L.addEventListener("keydown",e=>{if(e.key==="ArrowRight")ver(n+1,1);if(e.key==="ArrowLeft")ver(n-1,-1)});
+  L.addEventListener("touchstart",e=>{tx=e.touches.length>1?null:e.touches[0].clientX},{passive:true});
+  L.addEventListener("touchend",e=>{if(tx===null||e.touches.length)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>45)ver(n+(d<0?1:-1),d<0?1:-1)});
+  /* abre a partir do lugar da foto no painel */
+  return (i,de)=>{if(typeof L.showModal!=="function")return;ver(i);const o=de&&de.getBoundingClientRect();L.showModal();document.documentElement.classList.add("lock");mexe(L,[{opacity:0},{opacity:1}],320);
+    if(o){const b=I.getBoundingClientRect(),k=Math.max(.2,o.height/b.height);mexe(I,[{transform:"translate("+(o.left+o.width/2-b.left-b.width/2)+"px,"+(o.top+o.height/2-b.top-b.height/2)+"px) scale("+k+")"},{transform:"none"}],520)}};
+})();
+
+/* meu book: o estudio fica fixo e aceso; a foto do painel e da tela da camera troca no lugar. So calcula quadros com a secao na tela. */
+(function(){
+  const sec=$("#book"),palco=$("#palco"),set=$("#fotos"),cs=[...set.querySelectorAll(".r")],n=cs.length,barra=$(".top");
+  const mod=i=>((i%n)+n)%n,PASSO=1.5,INICIO=[1]; // uma foto nova a cada 1,5 s, sem pausa; primeira foto
+  let E=null,vis=false,rodando=false,ant=0,dedo=null,arr=false,relogio=0,ocupado=false,fila=2,lento=0,conta=0,folga=0,subidas=0,moveu=false;
+  /* leitor de tela: so anuncia a foto quando a pessoa pede a troca */
+  const fala=document.createElement("p");fala.className="fala";fala.setAttribute("aria-live","polite");palco.append(fala);
+  const topo=()=>{const h=barra?Math.round(barra.getBoundingClientRect().height):0;sec.style.setProperty("--topo",h+"px")};topo();
+  const semSala=()=>{cs.forEach(c=>{const i=c.querySelector("img");if(!i.src)i.src=i.dataset.src});palco.classList.add("parado");if(!palco.querySelector("img.parada")){const i=new Image();i.className="parada";i.alt="";const mq=matchMedia("(min-width:600px) and (min-aspect-ratio:21/20)"),poe=()=>{i.src="img/estudio/cena-"+(mq.matches?"pc-m":"cel")+".webp"};poe();mq.addEventListener&&mq.addEventListener("change",poe);palco.prepend(i)}const c=set.children[1];set.scrollLeft=c.offsetLeft+(c.offsetWidth-set.clientWidth)/2};
+  const livre=()=>{const em=E.vagas.map(v=>v.b);for(let i=0;i<n;i++){const f=mod(fila+i);if(!em.includes(f)){fila=f+1;return f}}return 0};
+  /* troca automatica: espera a proxima foto estar baixada */
+  async function passa(){if(ocupado)return;ocupado=true;const p=E.trocar(0,livre());E.adianta(fila);E.adianta(fila+1);try{await p}catch(e){}ocupado=false}
+  /* troca pedida pela pessoa */
+  let querer=-1;function vai(d){if(!E)return;const e=E,f=mod((querer<0?e.atual:querer)+d);querer=f;fila=f+1;relogio=0;
+    e.trocar(0,f,reduced).catch(()=>{}).then(()=>{if(querer===f)querer=-1;if(E===e&&reduced)e.pintar(0,0)});e.adianta(f+d);fala.textContent=cs[f].querySelector("img").alt}
+  function quadro(t){
+    if(!E){rodando=false;ant=0;return}
+    const dt=Math.min(t-(ant||t-16),50)/1000,bruto=t-ant,real=ant?bruto/1000:0;
+    /* aparelho lento: menos pixels, mesma cena */
+    const move=E.mexendo;if(ant&&bruto<200&&move&&moveu){lento=lento?lento+(bruto-lento)*.06:bruto;conta++;if(conta>50&&lento>38){E.pixels(.84);conta=0;lento=0;folga=0}else if(lento<21){if(++folga>300&&subidas<2){folga=0;if(E.pixels(1.19)){subidas++;conta=0;lento=0}}}else folga=0}moveu=move;ant=t;
+    relogio+=ant?Math.max(dt,Math.min(real,1)):dt;if(relogio>=PASSO){relogio%=PASSO;passa()}
+    if(E.mexendo)E.pintar(dt,t);
+    if(vis&&!document.hidden&&!$("dialog[open]"))requestAnimationFrame(quadro);else{rodando=false;ant=0}
+  }
+  function pede(){if(!E||reduced||rodando||!vis||document.hidden||$("dialog[open]"))return;rodando=true;requestAnimationFrame(quadro)}
+  /* a cena so e baixada quando a secao esta perto */
+  let indo=false,olho=null;const tela=$("#sala");
+  /* a placa de video pode soltar a cena (celular com pouca memoria): fica a foto parada e a cena volta sozinha */
+  tela.addEventListener("webglcontextlost",e=>{e.preventDefault();if(!E)return;E=null;palco.classList.remove("pronta");semSala()});
+  tela.addEventListener("webglcontextrestored",()=>{indo=false;ocupado=false;abre()});
+  async function abre(){
+    if(indo)return;indo=true;
+    try{const m=await import("./js/estudio.js");const x=m.montar({palco,tela,inicio:INICIO,fotos:cs.map(c=>({s:c.querySelector("img").dataset.src,y:.38}))});await x.pronto;const gl=tela.getContext("webgl2");if(!gl||gl.isContextLost())throw 0;palco.classList.remove("parado");E=x;window.__book=x;x.aoTrocarCena=()=>{if(E===x&&!rodando)x.pintar(0,performance.now())};
+      E.pintar(0,0);palco.classList.add("pronta");E.adianta(fila);pede();
+      if(!olho){olho=new ResizeObserver(()=>{topo();if(!E)return;E.medir();E.pintar(0,performance.now());pede()});olho.observe(palco)}
+    }catch(e){E=null;semSala()}
+  }
+  const perto=()=>{if(document.readyState==="complete"||sec.getBoundingClientRect().top<innerHeight*1.2)abre();else{addEventListener("load",abre,{once:true});const rola=()=>{if(indo||sec.getBoundingClientRect().top<innerHeight*1.5){removeEventListener("scroll",rola);abre()}};addEventListener("scroll",rola,{passive:true});setTimeout(abre,2500)}};
+  if("IntersectionObserver" in window){new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();perto()}},{rootMargin:"1800px 0px"}).observe(sec);
+    new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;pede()},{rootMargin:"-14% 0px"}).observe(sec)}else{vis=true;perto()}
+  document.addEventListener("visibilitychange",pede);document.querySelectorAll("dialog").forEach(d=>d.addEventListener("close",()=>{relogio=0;pede()}));
+  const amplia=i=>lupa(i,E?{getBoundingClientRect:()=>E.retangulo(i)}:cs[i]);
+  set.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){if(!E)return;e.preventDefault();vai(e.key==="ArrowRight"?1:-1)}else if(e.key==="Enter"){e.preventDefault();if(!E){const m=set.getBoundingClientRect(),x=m.left+m.width/2;amplia(cs.findIndex(c=>{const b=c.getBoundingClientRect();return b.left<=x&&b.right>=x}))}else amplia(E.atual)}});
+  /* arrastar para o lado troca a foto do meio */
+  set.addEventListener("pointerdown",e=>{if(e.button||!E)return;arr=false;dedo={id:e.pointerId,x:e.clientX}});
+  set.addEventListener("pointermove",e=>{if(!dedo||e.pointerId!==dedo.id||arr)return;const dx=e.clientX-dedo.x;if(Math.abs(dx)>34){arr=true;vai(dx<0?1:-1)}});
+  const solta=e=>{if(dedo&&e.pointerId===dedo.id)dedo=null};addEventListener("pointerup",solta);addEventListener("pointercancel",solta);
+  set.addEventListener("click",e=>{if(arr){arr=false;return}if(!E){const r=e.target.closest(".r");if(r)amplia(cs.indexOf(r));return}const i=E.acha(e.clientX,e.clientY);if(i>=0)amplia(i)});
+  /* a maozinha aparece sobre a foto, que abre ampliada */
+  if(matchMedia("(hover:hover)").matches){
+    palco.addEventListener("pointermove",e=>{if(!E||e.pointerType!=="mouse")return;set.style.cursor=E.acha(e.clientX,e.clientY)>=0?"pointer":""});
+  }
+})();
+
 
 /* divulgacoes: videos em carrossel sem fim, o do meio em destaque; um som por vez */
 (function(){
@@ -550,24 +806,27 @@ document.querySelectorAll("[data-roll]").forEach(t=>roll(t));
   /* poucos videos: repete o conjunto ate preencher a tela */
   box.classList.add("on");
   let copias=0;
-  while(orig.length*(w0()+14)*(copias+1)<innerWidth+2*(w0()+14)&&copias<3){
+  while(orig.length*(w0()+14)*(copias+1)<Math.max(innerWidth,screen.width)+2*(w0()+14)&&copias<3){
     orig.forEach(c=>{const k=c.cloneNode(true);k.setAttribute("aria-hidden","true");k.querySelector("video").removeAttribute("aria-label");k.querySelector(".som").tabIndex=-1;box.appendChild(k)});copias++;
   }
   const cs=[...box.querySelectorAll(".vc9")],vs=cs.map(c=>c.querySelector("video")),bs=cs.map(c=>c.querySelector(".som"));
-  if(reduced){vs.forEach(v=>v.controls=true);bs.forEach(b=>b.hidden=true)}
+  if(reduced){vs.forEach(v=>{v.controls=true;v.style.pointerEvents="auto"});bs.forEach(b=>b.hidden=true)}
   let off=-22,som=-1,vis=false,ate=0,alvo=null,ant=0,dedo=null;
   let M=null;addEventListener("resize",()=>{M=null});const med=()=>M||(M=(()=>{const w=cs[0].offsetWidth;return{w,p:w+14,t:(w+14)*cs.length,W:box.clientWidth}})());
   const pos=(i,m)=>{let x=((i*m.p-off)%m.t+m.t)%m.t;return x>m.t-m.p?x-m.t:x};
   const segura=()=>{ate=performance.now()+5000};
   const icone=()=>bs.forEach((b,i)=>{b.setAttribute("aria-pressed",i===som);b.setAttribute("aria-label",i===som?"Desativar som":"Ativar som");vs[i].muted=i!==som});
   const centra=i=>{const m=med();alvo=off+(pos(i,m)-(m.W-m.w)/2)};
-  const tocar=v=>{if(v.paused&&!v.dataset.p){v.dataset.p=1;v.play().catch(()=>{}).finally(()=>delete v.dataset.p)}};
+  const tocar=v=>{if(v.paused&&!v.dataset.p){v.dataset.p=1;v.play().then(()=>delete v.dataset.p,()=>setTimeout(()=>delete v.dataset.p,3000))}};
+  /* o carrossel so trabalha quando esta na tela */
+  let andando=false;const anda=()=>{if(!andando){andando=true;requestAnimationFrame(quadro)}};
   function quadro(t){
     const dt=Math.min(t-(ant||t),60)/1000;ant=t;
-    if(!vis&&alvo===null&&!dedo){requestAnimationFrame(quadro);return}
+    if(!vis&&alvo===null&&!dedo){andando=false;ant=0;return}
+    const janela=!!$("dialog[open]");
     const m=med(),maxp=innerWidth>=1100?3:1,rank=[];
     if(alvo!==null){off+=(alvo-off)*Math.min(1,dt*9);if(Math.abs(alvo-off)<.5){off=alvo;alvo=null}}
-    else if(!reduced&&vis&&!dedo&&t>ate)off+=110*dt;
+    else if(!reduced&&vis&&!dedo&&som<0&&!janela&&t>ate)off+=110*dt;
     cs.forEach((c,i)=>{
       const x=pos(i,m),v=vs[i],f=(Math.min(x+m.w,m.W)-Math.max(x,0))/m.w,ve=!reduced&&vis&&!document.hidden&&f>=.35;
       const d=Math.min(1,Math.abs(x+m.w/2-m.W/2)/(m.W/2+m.w/2)),k=1-.2*d*d-.06*d;if(ve)rank.push([d,i]);
@@ -575,25 +834,25 @@ document.querySelectorAll("[data-roll]").forEach(t=>roll(t));
       if(i===som&&alvo===null&&!ve){som=-1;icone()}
       });
     rank.sort((a,b)=>a[0]-b[0]);const go=new Set(rank.slice(0,maxp).map(r=>r[1]));
-    cs.forEach((c,i)=>{const v=vs[i];if(go.has(i)||(i===som&&vis&&!document.hidden))tocar(v);else if(!v.paused)v.pause()});
+    if(!reduced)cs.forEach((c,i)=>{const v=vs[i];if(!janela&&(go.has(i)||(i===som&&vis&&!document.hidden)))tocar(v);else if(!v.paused)v.pause()});
     requestAnimationFrame(quadro);
   }
-  bs.forEach((b,i)=>b.addEventListener("click",()=>{som=som===i?-1:i;icone();if(som===i)vs[i].play().catch(()=>{})}));
-  box.addEventListener("pointerdown",e=>{if(e.target.closest(".som")||e.button)return;dedo={x:e.clientX,y:e.clientY,o:off,arr:false,id:e.pointerId}});
+  bs.forEach((b,i)=>b.addEventListener("click",()=>{som=som===i?-1:i;icone();if(som===i){vs[i].play().catch(()=>{});centra(i);anda()}else segura()}));
+  box.addEventListener("pointerdown",e=>{if(e.target.closest(".som")||e.button)return;dedo={x:e.clientX,y:e.clientY,o:off,arr:false,id:e.pointerId};anda()});
   box.addEventListener("pointermove",e=>{if(!dedo||e.pointerId!==dedo.id)return;const dx=e.clientX-dedo.x;if(!dedo.arr&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-dedo.y)){dedo.arr=true;alvo=null;try{box.setPointerCapture(e.pointerId)}catch(_){}}if(dedo.arr)off=dedo.o-dx});
   addEventListener("pointerup",e=>{if(!dedo||e.pointerId!==dedo.id)return;if(dedo.arr||Math.hypot(e.clientX-dedo.x,e.clientY-dedo.y)<10)segura();dedo=null});
   addEventListener("pointercancel",()=>{if(dedo&&dedo.arr)segura();dedo=null});
-  box.addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;e.preventDefault();alvo=(alvo===null?off:alvo)+(e.key==="ArrowRight"?1:-1)*med().p;segura()});
-  bs.forEach((b,i)=>b.addEventListener("focus",()=>{if(b.matches(":focus-visible")){centra(i);segura()}}));
-  new IntersectionObserver(es=>{vis=es[es.length-1].intersectionRatio>=.3;if(!vis){vs.forEach(v=>v.pause());if(som>=0){som=-1;icone()}}},{threshold:[0,.3]}).observe(box);
+  box.addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;e.preventDefault();alvo=(alvo===null?off:alvo)+(e.key==="ArrowRight"?1:-1)*med().p;segura();anda()});
+  bs.forEach((b,i)=>b.addEventListener("focus",()=>{if(b.matches(":focus-visible")){centra(i);segura();anda()}}));
+  new IntersectionObserver(es=>{vis=es[es.length-1].intersectionRatio>=.3;if(!vis){vs.forEach(v=>v.pause());if(som>=0){som=-1;icone()}}else anda()},{threshold:[0,.3]}).observe(box);addEventListener("resize",()=>{if(alvo===null)alvo=off;anda()});
   document.addEventListener("visibilitychange",()=>{if(document.hidden){som=-1;icone();vs.forEach(v=>v.pause())}});
-  requestAnimationFrame(quadro);
+  alvo=off;anda();
 })();
 
 /* entrada suave dos blocos ao rolar a pagina e contagem dos numeros */
 (function(){
   if(reduced||!("IntersectionObserver" in window))return;
-  const grupos=[".intro .txt > *","#book .sec-head","#book .mq",".intro .photo","#parcerias .sec-head",".partners .p-card","#numeros .sec-head",".metrics .metric",".ph3d","#divulgacoes .sec-head","#divulgacoes .reels",".contact > *","footer > *"];
+  const grupos=["#areas .sec-head",".area > *","#book .sec-head","#parcerias .sec-head",".partners .p-card","#numeros .sec-head",".metrics .metric",".ph3d","#divulgacoes .reels",".contact > *",".cta",".fonte"];
   const alvos=[];
   grupos.forEach(g=>document.querySelectorAll(g).forEach((el,i)=>{el.classList.add("rv");el.style.setProperty("--d",(Math.min(i,5)*0.1)+"s");alvos.push(el)}));
   document.documentElement.classList.add("rv-on");
@@ -608,6 +867,13 @@ document.querySelectorAll("[data-roll]").forEach(t=>roll(t));
     const b=e.target.querySelector&&e.target.querySelector("b[data-n]");if(b)setTimeout(()=>contar(b),250);
   }),{threshold:.1,rootMargin:"0px 0px -4% 0px"});
   alvos.forEach(el=>io.observe(el));
+  /* a nuvem sobe do hero enquanto a pagina rola */
+  {const nv=$(".nuvem");let q=false;const sobe=()=>{q=false;nv.style.setProperty("--s",Math.min(1,Math.max(0,scrollY/(innerHeight*.5))).toFixed(3))};
+  addEventListener("scroll",()=>{if(!q){q=true;requestAnimationFrame(sobe)}},{passive:true});addEventListener("resize",sobe);sobe()}
+  /* apresentacao: a pagina inteira entra junta, assim que aparece */
+  const sb=$("#sobre"),pg=[".cartao",".foto",".ola",".nome",".b1",".b2",".b3",".mao"].map(s=>sb.querySelector(s));
+  pg.forEach((el,i)=>{el.classList.add("rv");el.style.setProperty("--d",i*.055+"s")});
+  const is=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){pg.forEach(el=>el.classList.add("vis"));is.disconnect()}},{threshold:.3});is.observe(sb);
 })();
 
 /* titulos: palavras sobem de uma mascara; declaracao acende palavra por palavra */
@@ -622,7 +888,7 @@ document.querySelectorAll("[data-roll]").forEach(t=>roll(t));
       }else if(n.nodeType===1)dividir(n,mk);
     });
   }
-  const hs=[...document.querySelectorAll("main h2")];
+  const hs=[...document.querySelectorAll("main section:not(#sobre) h2")];
   hs.forEach(h=>{
     let i=0;
     dividir(h,t=>{const w=document.createElement("span");w.className="w";w.style.setProperty("--i",i++);const x=document.createElement("span");x.textContent=t;w.appendChild(x);return w});
@@ -647,10 +913,53 @@ document.querySelectorAll("[data-roll]").forEach(t=>roll(t));
   addEventListener("scroll",acender,{passive:true});addEventListener("resize",acender);acender();
 })();
 
+/* vidro canelado do topo: desfoca a foto e a refrata em cada canelura; pinta uma vez e so refaz se o tamanho mudar */
+(function(){
+  const hero=$(".hero"),img=$(".hero>img"),vid=$(".vidro"),cv=vid.querySelector("canvas"),ctx=cv.getContext("2d");if(!ctx)return;
+  const tela=(w,h)=>{const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));const x=c.getContext("2d");x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";return [c,x]};
+  /* desfoque por reducoes sucessivas: funciona em todo navegador e custa pouco */
+  function desfocar(o,n){const passos=[];let c=o;for(let i=0;i<n;i++){const [d,x]=tela(c.width/2,c.height/2);x.drawImage(c,0,0,d.width,d.height);passos.push([c.width,c.height]);c=d}
+    while(passos.length){const [w,h]=passos.pop(),[d,x]=tela(w,h);x.drawImage(c,0,0,w,h);c=d}return c}
+  /* a entrada acontece uma vez: girar ou redimensionar a tela nao repete */
+  vid.addEventListener("animationend",()=>vid.classList.add("assentado"),{once:true});
+  let feito="";
+  function pintar(){
+    const gw=vid.clientWidth,bw=img.offsetWidth,bh=img.offsetHeight,nw=img.naturalWidth,nh=img.naturalHeight;if(!gw||!nw)return;
+    const chave=[gw,vid.offsetTop,img.offsetLeft,img.offsetTop,bw,bh].join();if(chave===feito)return;feito=chave;
+    const dpr=Math.min(2,devicePixelRatio||1),pos=getComputedStyle(img).objectPosition.split(" ").map(v=>parseFloat(v)/100);
+    const s=Math.max(bw/nw,bh/nh),ix=img.offsetLeft+(bw-nw*s)*pos[0]-vid.offsetLeft,iy=(bh-nh*s)*pos[1];
+    const M=140,q=.5,[base,b]=tela((gw+2*M)*q,bh*q);
+    if(ix>-M){b.save();b.translate((ix+M)*2*q,0);b.scale(-1,1);b.drawImage(img,(ix+M)*q,iy*q,nw*s*q,nh*s*q);b.restore()}
+    b.drawImage(img,(ix+M)*q,iy*q,nw*s*q,nh*s*q);
+    const perto=gw<420,forte=desfocar(base,perto?4:5),leve=desfocar(base,perto?2:3);
+    cv.width=Math.round(gw*dpr);cv.height=Math.round(bh*dpr);cv.style.width=gw+"px";cv.style.height=bh+"px";cv.style.top=(img.offsetTop-vid.offsetTop)+"px";
+    const n=Math.max(9,Math.round(gw/(gw>560?30:perto?19:26))),f=gw/n,K=perto?2.6:3.2,passo=1/dpr*(dpr>1?2:1);
+    const refratar=(o,alvo)=>{for(let x=0;x<gw;x+=passo){const i=Math.floor(x/f),u=((x-i*f)/f)*2-1,src=(i+.5)*f+Math.sin(u*1.2)*f*K/2;alvo.drawImage(o,(src+M)*q,0,1,o.height,x*dpr,0,passo*dpr+.6,cv.height)}};
+    ctx.imageSmoothingEnabled=true;refratar(forte,ctx);
+    /* perto da borda o vidro deixa ver um pouco mais */
+    const [c2,x2]=tela(cv.width,cv.height);refratar(leve,x2);x2.globalCompositeOperation="destination-in";
+    const g=x2.createLinearGradient(cv.width*(perto?.15:.45),0,cv.width,0);
+    g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.9)");x2.fillStyle=g;x2.fillRect(0,0,cv.width,cv.height);ctx.drawImage(c2,0,0);
+    /* luz e sombra de cada canelura */
+    for(let i=0;i<n;i++){const a=i*f*dpr,l=ctx.createLinearGradient(a,0,a+f*dpr,0);l.addColorStop(0,"rgba(255,240,230,.12)");l.addColorStop(.16,"rgba(255,240,230,.04)");l.addColorStop(.5,"rgba(20,12,9,0)");l.addColorStop(1,"rgba(20,12,9,.15)");ctx.fillStyle=l;ctx.fillRect(a,0,f*dpr,cv.height)}
+    vid.classList.add("pronto");
+  }
+  const iniciar=()=>{pintar();let e;addEventListener("resize",()=>{clearTimeout(e);e=setTimeout(pintar,140)})};
+  img.complete&&img.naturalWidth?iniciar():img.addEventListener("load",iniciar,{once:true});
+})();
+
+/* a capsula do topo troca de tom conforme o fundo que passa por baixo dela */
+(function(){
+  const top=$(".top"),escuros=[$(".hero"),$("#book")];let p=false;
+  const ver=()=>{p=false;const e=escuros[0].getBoundingClientRect().bottom>innerHeight*.8;top.classList.toggle("claro",!e)};
+  const pedir=()=>{if(!p){p=true;requestAnimationFrame(ver)}};
+  addEventListener("scroll",pedir,{passive:true});addEventListener("resize",pedir);ver();
+})();
+
 /* profundidade ao rolar: foto do topo e foto da apresentacao; barra de progresso */
 (function(){
   const prog=$(".prog");
-  const hero=$(".hero"),hImg=$(".hero>img"),nome=$(".hero .name"),foto=$(".intro .photo"),fimg=foto&&foto.querySelector("img");
+  const hero=$(".hero"),hImg=$(".hero>img"),nome=$(".hero .name"),vid=$(".vidro canvas"),foto=$(".intro .photo"),fimg=foto&&foto.querySelector("img");
   let pend=false;
   function atualizar(){
     pend=false;
@@ -658,12 +967,51 @@ document.querySelectorAll("[data-roll]").forEach(t=>roll(t));
     if(prog)prog.style.setProperty("--p",H>0?Math.min(1,y/H).toFixed(4):0);
     if(reduced)return;
     const hh=hero.offsetHeight;
-    if(y<hh+80){hImg.style.setProperty("--py",Math.min(y*.12,hh*.09).toFixed(1)+"px");nome.style.setProperty("--py",(-y*.07).toFixed(1)+"px")}
+    if(y<hh+80){const d=Math.min(y*.12,hh*.09).toFixed(1)+"px";hImg.style.setProperty("--py",d);vid.style.setProperty("--py",d);nome.style.setProperty("--py",(-y*.07).toFixed(1)+"px")}
     if(fimg){const r=foto.getBoundingClientRect();if(r.bottom>-80&&r.top<vh+80){const c=r.top+r.height/2-vh/2;fimg.style.setProperty("--py",(-c*.07).toFixed(1)+"px")}}
   }
   const pedir=()=>{if(!pend){pend=true;requestAnimationFrame(atualizar)}};
   addEventListener("scroll",pedir,{passive:true});addEventListener("resize",pedir);
   atualizar();
+})();
+
+/* hero: descansa fora da tela; no PC a foto e a frase acompanham o mouse de leve */
+(function(){
+  if(reduced||!("IntersectionObserver" in window))return;
+  const h=$(".hero"),im=$(".hero>img"),nm=$(".hero .name");let x=0,a=0,on=false;
+  new IntersectionObserver(es=>h.classList.toggle("fora",!es[es.length-1].isIntersecting)).observe(h);
+  new IntersectionObserver(es=>es[es.length-1].target.classList.toggle("fora",!es[es.length-1].isIntersecting)).observe($(".nuvem"));
+  if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+  const f=()=>{x+=(a-x)*.06;if(Math.abs(a-x)<.002){x=a;on=false}im.style.setProperty("--mx",(-x*1.1).toFixed(3)+"vw");nm.style.setProperty("--mx",(x*12).toFixed(2)+"px");if(on)requestAnimationFrame(f)};
+  h.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;a=e.clientX/innerWidth*2-1;if(!on){on=true;requestAnimationFrame(f)}},{passive:true});
+  h.addEventListener("pointerleave",()=>{a=0;if(!on){on=true;requestAnimationFrame(f)}});
+})();
+
+/* fluxo da rolagem: a pagina desliza com inercia na roda do mouse e os blocos flutuam em profundidades diferentes, assentando devagar */
+(function(){
+  if(reduced)return;
+  /* 1. mouse e touchpad: a rolagem nativa do toque ja desliza e nao e alterada */
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+    let pos=0,alvo=0,anda=false,ant=0;
+    const rolavel=(el,d)=>{for(;el&&el!==document.body&&el!==document.documentElement;el=el.parentElement){if(el.scrollHeight>el.clientHeight+1&&/auto|scroll/.test(getComputedStyle(el).overflowY)&&(d>0?el.scrollTop+el.clientHeight<el.scrollHeight-1:el.scrollTop>0))return true}return false};
+    const passo=t=>{if(!anda)return;const dt=Math.min(t-(ant||t-16),50)/1000;ant=t;pos+=(alvo-pos)*(1-Math.exp(-dt*6.5));if(Math.abs(alvo-pos)<.6){pos=alvo;anda=false}scrollTo({top:pos,behavior:"instant"});if(anda)requestAnimationFrame(passo)};
+    addEventListener("wheel",e=>{
+      if(e.defaultPrevented||e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||document.querySelector("dialog[open]")||rolavel(e.target,e.deltaY))return;
+      e.preventDefault();const max=document.documentElement.scrollHeight-innerHeight;if(!anda)pos=alvo=scrollY;
+      alvo=Math.max(0,Math.min(max,alvo+e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1)));if(!anda){anda=true;ant=0;requestAnimationFrame(passo)}
+    },{passive:false});
+    const para=()=>{anda=false};for(const n of ["pointerdown","keydown","touchstart","resize"])addEventListener(n,para,{passive:true});
+  }
+  /* 2. profundidade: quanto maior o numero, mais o bloco demora a chegar */
+  const lista=[[".intro .cartao",.45],[".intro .foto",.35],["#areas .sec-head",.45],[".area > *",.5,.25],["#book .sec-head",.3],["#parcerias .sec-head",.45],[".partners .p-card",.75,.2],["#numeros .sec-head",.45],[".metrics .metric",.7,.12],[".ph3d",1],["#divulgacoes .reels",.8],[".contact > *",.5,.12]];
+  const bs=[];lista.forEach(([s,p,m=0])=>document.querySelectorAll(s).forEach((el,i)=>bs.push({el,p:p+m*Math.min(i,3),v:false})));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const b=bs.find(b=>b.el===e.target);b.v=e.isIntersecting;b.el.style.willChange=b.v?"translate":"";if(!b.v)b.el.style.translate=""}),{rootMargin:"60px 0px"});bs.forEach(b=>io.observe(b.el));
+  let y0=scrollY,f=0,vel=0,ativo=false,ant=0;
+  const quadro=t=>{const dt=Math.max(.001,Math.min(t-(ant||t-16),50)/1000);ant=t;const y=scrollY,v=(y-y0)/dt;y0=y;
+    vel+=(v-vel)*(1-Math.exp(-dt*9));const meta=44*Math.tanh(vel/1100);f+=(meta-f)*(1-Math.exp(-dt*5));
+    if(Math.abs(f)<.12&&Math.abs(vel)<4){f=vel=0;ativo=false;ant=0}
+    bs.forEach(b=>{if(b.v)b.el.style.translate=f?"0 "+(f*b.p).toFixed(2)+"px":""});if(ativo)requestAnimationFrame(quadro)};
+  addEventListener("scroll",()=>{if(!ativo){ativo=true;ant=0;requestAnimationFrame(quadro)}},{passive:true});
 })();
 
 /* celular 3D: gira devagar conforme a rolagem; no PC acompanha o mouse */
